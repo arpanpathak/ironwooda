@@ -87,6 +87,10 @@ mod tests {
         for &val in &[-3.5_f32, -0.375, -0.125, 0.0, 0.25, 1.5, 42.0] {
             assert_eq!(f16_to_f32(f32_to_f16(val)), val);
         }
+
+        // Verify mantissa-rounding carry near powers of two (0.4999 -> 0.5, not 0.25).
+        assert_eq!(f16_to_f32(f32_to_f16(0.4999_f32)), 0.5_f32);
+        assert_eq!(f16_to_f32(f32_to_f16(-0.9999_f32)), -1.0_f32);
     }
 
     #[test]
@@ -175,6 +179,77 @@ mod tests {
 
         assert!(c_f32.max_diff(&ref_c) < 1e-4);
         assert!(c_f16.max_diff(&ref_c) < 1e-2);
+        Ok(())
+    }
+
+    #[test]
+    fn matmul_f32_and_f16_accurate_on_non_exact_floats() {
+        let n = 64usize;
+        let mut state = 0x1357_9bdf_u32;
+        let mut next_f32 = || {
+            state ^= state << 13;
+            state ^= state >> 17;
+            state ^= state << 5;
+            (state as f32) / (u32::MAX as f32) - 0.5
+        };
+
+        let a_data: Vec<f32> = (0..n * n).map(|_| next_f32()).collect();
+        let b_data: Vec<f32> = (0..n * n).map(|_| next_f32()).collect();
+
+        let ref_c = Matrix::new(
+            n,
+            n,
+            &backend::cpu::matmul_single_core(&a_data, &b_data, n, n, n),
+        );
+        let a = Matrix::new(n, n, &a_data);
+        let b = Matrix::new(n, n, &b_data);
+
+        let c_f32 = a.matmul(&b);
+        let c_f16 = a.to_f16().matmul(&b.to_f16()).to_f32();
+
+        assert!(c_f32.max_diff(&ref_c) < 1e-4);
+        assert!(c_f16.max_diff(&ref_c) < 5e-2);
+    }
+
+    #[test]
+    fn custom_2d_matmul_kernel_runs_on_gpu() -> Result<(), GpuError> {
+        let device = gpu()?;
+
+        if !device.is_gpu() {
+            return Ok(());
+        }
+
+        let spec = kernel! {
+            block(8, 8);
+            in  a: [f32],
+            in  b: [f32],
+            out c: [f32],
+            m: u32,
+            k: u32,
+            n: u32,
+            |col, row| {
+                if (row < m && col < n) {
+                    float sum = 0.0;
+                    for (uint idx = 0u; idx < k; idx++) {
+                        sum += a[row * k + idx] * b[idx * n + col];
+                    }
+                    c[row * n + col] = sum;
+                }
+            }
+        };
+
+        let program = device.compile(&spec)?;
+        let a_host = [1.0_f32, 2.0, 3.0, 4.0, 5.0, 6.0];
+        let b_host = [7.0_f32, 8.0, 9.0, 10.0, 11.0, 12.0];
+
+        let a_buf = device.buf(&a_host)?;
+        let b_buf = device.buf(&b_host)?;
+        let c_buf = device.zeros::<f32>(4)?;
+
+        let grid = Grid::grid_2d(2, 2, MATMUL_WORKGROUP_EDGE, MATMUL_WORKGROUP_EDGE)?;
+        device.run(&program, grid, (&a_buf, &b_buf, &c_buf), (2u32, 3u32, 2u32))?;
+
+        assert_eq!(c_buf.read()?, vec![58.0, 64.0, 139.0, 154.0]);
         Ok(())
     }
 }

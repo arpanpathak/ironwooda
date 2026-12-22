@@ -19,7 +19,7 @@ Each subdirectory under `src/` is scoped to one domain boundary (Figure 4-1). Ra
 | Directory / File | Public Types and Constants | Architectural Responsibility |
 | :--- | :--- | :--- |
 | `src/sci/` | `Array`, `Matrix`, `MatrixF16`, `Precision`, `array!`, `matrix!`, `default_gpu`, `device_info` | High-level vectors, `f32`/`f16x2` matrices, named-parameter macros, operators, and formatting |
-| `src/dsl/` | `Expr`, `UnaryOp`, `BinOp`, `CmpOp`, `Cond`, `KernelBody`, `ShaderLang`, `KernelSpec` | Algebraic expression AST and exhaustive shader lowering to GLSL 3.10 ES, Metal 3, and CPU |
+| `src/dsl/` | `Expr`, `UnaryOp`, `BinOp`, `CmpOp`, `Cond`, `KernelBody`, `ShaderLang`, `KernelSpec`, `kernel!` | Algebraic expression AST, custom thread-indexed `kernel!` specs, and shader lowering to GLSL 3.10 ES, Metal 3, and CPU |
 | `src/ops/` | `Pipe`, `F16_MAX_FINITE`, `pack_f16x2`, `unpack_f16x2`, GEMM shaders | Single-pass fused chains over `Expr`, IEEE 754 binary16 packing, and tiled GEMM kernels |
 | `src/core/` | `Dim3`, `Grid`, `Uniform`, `UniformArgs` | 3D launch geometry and native scalar tuple collection |
 | `src/runtime/` | `Gpu`, `Buf<T>`, `Mat<T>`, `Kernel`, `MatmulAlgo`, `REG32_TILE_*`, `WATCHDOG_STRIPE_*` | Hardware-agnostic compute facade, lazy kernel cache, and watchdog striping |
@@ -71,7 +71,7 @@ Embedding raw C or GLSL strings inside Rust modules leads to silent runtime fail
 | `UnaryOp` | `Neg`, `Abs`, `Sqrt`, `Exp`, `Sin`, `Cos`, `Tanh`, `Relu`, `Sigmoid`, `Square` | Exhaustive `match` forces GPU shader emission and CPU `eval` to stay synchronized |
 | `BinOp` | `Add`, `Sub`, `Mul`, `Div`, `Min`, `Max` | Eliminates stringly-typed operator dispatch across `Pipe` and `Gpu::run_binary_op` |
 | `CmpOp` | `Lt`, `Le`, `Gt`, `Ge`, `Eq`, `Ne` | Drives branchless conditional selection (`Expr::select`) safely on GPU warps |
-| `KernelBody` | `Map1D`, `Zip1D`, `Tabulate1D`, `Tabulate2D` | Guarantees bounds checks (`if (idx < n)`) and float casts in one compiler pass |
+| `KernelBody` | `Map1D`, `Zip1D`, `Tabulate1D`, `Tabulate2D`, `Custom` | Guarantees bounds checks (`if (idx < n)`) for structured ops and supports custom thread-indexed `kernel!` bodies |
 | `ShaderLang` | `GlslEs31`, `Metal3` | Isolates every GLSL vs. MSL syntax difference inside `src/dsl/codegen.rs` |
 | `Precision` | `F32`, `F16` | Replaces opaque boolean flags when selecting `4 B/elem` vs. `2 B/elem` storage |
 
