@@ -3,71 +3,71 @@
     .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
     .mono { font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace; }
   </style>
-  <rect x="0.5" y="0.5" width="799" height="499" rx="18" fill="#F7F9FC" stroke="#D0DAE6" stroke-width="1.4"/>
-  <line x1="40" y1="1" x2="40" y2="499" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="80" y1="1" x2="80" y2="499" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="120" y1="1" x2="120" y2="499" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="160" y1="1" x2="160" y2="499" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="200" y1="1" x2="200" y2="499" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="240" y1="1" x2="240" y2="499" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="280" y1="1" x2="280" y2="499" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="320" y1="1" x2="320" y2="499" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="360" y1="1" x2="360" y2="499" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="400" y1="1" x2="400" y2="499" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="440" y1="1" x2="440" y2="499" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="480" y1="1" x2="480" y2="499" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="520" y1="1" x2="520" y2="499" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="560" y1="1" x2="560" y2="499" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="600" y1="1" x2="600" y2="499" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="640" y1="1" x2="640" y2="499" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="680" y1="1" x2="680" y2="499" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="720" y1="1" x2="720" y2="499" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="760" y1="1" x2="760" y2="499" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="1" y1="40" x2="799" y2="40" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="1" y1="80" x2="799" y2="80" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="1" y1="120" x2="799" y2="120" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="1" y1="160" x2="799" y2="160" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="1" y1="200" x2="799" y2="200" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="1" y1="240" x2="799" y2="240" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="1" y1="280" x2="799" y2="280" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="1" y1="320" x2="799" y2="320" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="1" y1="360" x2="799" y2="360" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="1" y1="400" x2="799" y2="400" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="1" y1="440" x2="799" y2="440" stroke="#E3EAF4" stroke-width="0.75"/>
-  <line x1="1" y1="480" x2="799" y2="480" stroke="#E3EAF4" stroke-width="0.75"/>
-  <rect x="48" y="44" width="64" height="5" rx="2.5" fill="#B45309"/>
-  <text x="48" y="80" class="mono" font-size="12" font-weight="700" letter-spacing="2" fill="#0E7168">SYSTEMS MONOGRAPH · RUST 2024 · PORTABLE GPU COMPUTE</text>
-  <text x="48" y="138" class="sans" font-size="48" font-weight="800" letter-spacing="-0.02em" fill="#161B26">Ironwooda</text>
-  <text x="48" y="176" class="sans" font-size="22" font-weight="600" fill="#526075">Portable GPU Compute from First Principles</text>
-  <text x="48" y="210" class="mono" font-size="12" fill="#526075">Power Rails · Lockstep Warps · Panfrost DRM · Register Tiling · Metal 3</text>
+  <rect x="0.5" y="0.5" width="799" height="499" rx="18" fill="#FAFBFD" stroke="#D8E0EA" stroke-width="1.4"/>
+  <line x1="40" y1="1" x2="40" y2="499" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="80" y1="1" x2="80" y2="499" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="120" y1="1" x2="120" y2="499" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="160" y1="1" x2="160" y2="499" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="200" y1="1" x2="200" y2="499" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="240" y1="1" x2="240" y2="499" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="280" y1="1" x2="280" y2="499" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="320" y1="1" x2="320" y2="499" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="360" y1="1" x2="360" y2="499" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="400" y1="1" x2="400" y2="499" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="440" y1="1" x2="440" y2="499" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="480" y1="1" x2="480" y2="499" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="520" y1="1" x2="520" y2="499" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="560" y1="1" x2="560" y2="499" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="600" y1="1" x2="600" y2="499" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="640" y1="1" x2="640" y2="499" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="680" y1="1" x2="680" y2="499" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="720" y1="1" x2="720" y2="499" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="760" y1="1" x2="760" y2="499" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="1" y1="40" x2="799" y2="40" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="1" y1="80" x2="799" y2="80" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="1" y1="120" x2="799" y2="120" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="1" y1="160" x2="799" y2="160" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="1" y1="200" x2="799" y2="200" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="1" y1="240" x2="799" y2="240" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="1" y1="280" x2="799" y2="280" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="1" y1="320" x2="799" y2="320" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="1" y1="360" x2="799" y2="360" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="1" y1="400" x2="799" y2="400" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="1" y1="440" x2="799" y2="440" stroke="#EDF1F7" stroke-width="0.75"/>
+  <line x1="1" y1="480" x2="799" y2="480" stroke="#EDF1F7" stroke-width="0.75"/>
+  <rect x="48" y="44" width="64" height="5" rx="2.5" fill="#9E5A08"/>
+  <text x="48" y="80" class="mono" font-size="12" font-weight="700" letter-spacing="2" fill="#0E7268">ENGINEERING SPECIFICATION · RUST 2024 · PORTABLE GPU COMPUTE</text>
+  <text x="48" y="138" class="sans" font-size="48" font-weight="800" letter-spacing="-0.02em" fill="#1E293B">Ironwooda</text>
+  <text x="48" y="176" class="sans" font-size="22" font-weight="600" fill="#526071">Portable GPU Compute from First Principles</text>
+  <text x="48" y="210" class="mono" font-size="12" fill="#526071">Power Rails · Lockstep Warps · Panfrost DRM · Register Tiling · Metal 3</text>
 
   <g transform="translate(48, 250)">
-    <rect x="0" y="0" width="164" height="118" rx="12" fill="#FDF0D1" stroke="#B45309" stroke-width="1.8"/>
-    <g transform="translate(16.0 16.0) scale(1.083)" fill="#B45309"><path d="M10.67 21c-.35 0-.62-.31-.57-.66L11 14H7.5c-.88 0-.33-.75-.31-.78 1.26-2.23 3.15-5.53 5.65-9.93a.577.577 0 0 1 1.07.37l-.9 6.34h3.51c.4 0 .62.19.4.66-3.29 5.74-5.2 9.09-5.75 10.05-.1.18-.29.29-.5.29z"/></g>
-    <text x="16" y="68" class="mono" font-size="13" font-weight="700" fill="#B45309">Power &amp; SoC</text>
-    <text x="16" y="88" class="mono" font-size="10.5" fill="#526075">RK809 PMIC</text>
-    <text x="16" y="104" class="mono" font-size="10.5" fill="#526075">200–800 MHz</text>
+    <rect x="0" y="0" width="164" height="118" rx="12" fill="#FDF3DF" stroke="#9E5A08" stroke-width="1.2" stroke-opacity="0.38"/>
+    <g transform="translate(16.0 16.0) scale(1.083)" fill="#9E5A08"><path d="M10.67 21c-.35 0-.62-.31-.57-.66L11 14H7.5c-.88 0-.33-.75-.31-.78 1.26-2.23 3.15-5.53 5.65-9.93a.577.577 0 0 1 1.07.37l-.9 6.34h3.51c.4 0 .62.19.4.66-3.29 5.74-5.2 9.09-5.75 10.05-.1.18-.29.29-.5.29z"/></g>
+    <text x="16" y="68" class="mono" font-size="13" font-weight="700" fill="#9E5A08">Power &amp; SoC</text>
+    <text x="16" y="88" class="mono" font-size="10.5" fill="#526071">RK809 PMIC</text>
+    <text x="16" y="104" class="mono" font-size="10.5" fill="#526071">200–800 MHz</text>
 
-    <rect x="180" y="0" width="164" height="118" rx="12" fill="#E5E4FC" stroke="#4F46E5" stroke-width="1.8"/>
-    <g transform="translate(196.0 16.0) scale(1.083)" fill="#4F46E5"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></g>
-    <text x="196" y="68" class="mono" font-size="13" font-weight="700" fill="#4F46E5">SIMT Warps</text>
-    <text x="196" y="88" class="mono" font-size="10.5" fill="#526075">8 / 16 / 32 wide</text>
-    <text x="196" y="104" class="mono" font-size="10.5" fill="#526075">Roofline Model</text>
+    <rect x="180" y="0" width="164" height="118" rx="12" fill="#F0ECFE" stroke="#5E3FC2" stroke-width="1.2" stroke-opacity="0.38"/>
+    <g transform="translate(196.0 16.0) scale(1.083)" fill="#5E3FC2"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></g>
+    <text x="196" y="68" class="mono" font-size="13" font-weight="700" fill="#5E3FC2">SIMT Warps</text>
+    <text x="196" y="88" class="mono" font-size="10.5" fill="#526071">8 / 16 / 32 wide</text>
+    <text x="196" y="104" class="mono" font-size="10.5" fill="#526071">Roofline Model</text>
 
-    <rect x="360" y="0" width="164" height="118" rx="12" fill="#D3EFEA" stroke="#0E7168" stroke-width="1.8"/>
-    <g transform="translate(376.0 16.0) scale(1.083)" fill="#0E7168"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16c1.1 0 2-.9 2-2V6a2 2 0 0 0-2-2zm0 14H4V8h16v10zm-8-2c0-.55.45-1 1-1h4c.55 0 1 .45 1 1s-.45 1-1 1h-4c-.55 0-1-.45-1-1zM6.79 9.71a.996.996 0 0 1 1.41 0l2.59 2.59c.39.39.39 1.02 0 1.41L8.2 16.3a.996.996 0 1 1-1.41-1.41L8.67 13l-1.88-1.88a.996.996 0 0 1 0-1.41z"/></g>
-    <text x="376" y="68" class="mono" font-size="13" font-weight="700" fill="#0E7168">Bare Metal</text>
-    <text x="376" y="88" class="mono" font-size="10.5" fill="#526075">Panfrost DRM</text>
-    <text x="376" y="104" class="mono" font-size="10.5" fill="#526075">Metal 3 FFI</text>
+    <rect x="360" y="0" width="164" height="118" rx="12" fill="#E4F6F4" stroke="#0E7268" stroke-width="1.2" stroke-opacity="0.38"/>
+    <g transform="translate(376.0 16.0) scale(1.083)" fill="#0E7268"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16c1.1 0 2-.9 2-2V6a2 2 0 0 0-2-2zm0 14H4V8h16v10zm-8-2c0-.55.45-1 1-1h4c.55 0 1 .45 1 1s-.45 1-1 1h-4c-.55 0-1-.45-1-1zM6.79 9.71a.996.996 0 0 1 1.41 0l2.59 2.59c.39.39.39 1.02 0 1.41L8.2 16.3a.996.996 0 1 1-1.41-1.41L8.67 13l-1.88-1.88a.996.996 0 0 1 0-1.41z"/></g>
+    <text x="376" y="68" class="mono" font-size="13" font-weight="700" fill="#0E7268">Bare Metal</text>
+    <text x="376" y="88" class="mono" font-size="10.5" fill="#526071">Panfrost DRM</text>
+    <text x="376" y="104" class="mono" font-size="10.5" fill="#526071">Metal 3 FFI</text>
 
-    <rect x="540" y="0" width="164" height="118" rx="12" fill="#DCE9FD" stroke="#1A5FC4" stroke-width="1.8"/>
-    <g transform="translate(556.0 16.0) scale(1.083)" fill="#1A5FC4"><path d="M14 9h-4c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1zm-1 4h-2v-2h2v2zm8-3c0-.55-.45-1-1-1h-1V7c0-1.1-.9-2-2-2h-2V4c0-.55-.45-1-1-1s-1 .45-1 1v1h-2V4c0-.55-.45-1-1-1s-1 .45-1 1v1H7c-1.1 0-2 .9-2 2v2H4c-.55 0-1 .45-1 1s.45 1 1 1h1v2H4c-.55 0-1 .45-1 1s.45 1 1 1h1v2c0 1.1.9 2 2 2h2v1c0 .55.45 1 1 1s1-.45 1-1v-1h2v1c0 .55.45 1 1 1s1-.45 1-1v-1h2c1.1 0 2-.9 2-2v-2h1c.55 0 1-.45 1-1s-.45-1-1-1h-1v-2h1c.55 0 1-.45 1-1zm-5 7H8c-.55 0-1-.45-1-1V8c0-.55.45-1 1-1h8c.55 0 1 .45 1 1v8c0 .55-.45 1-1 1z"/></g>
-    <text x="556" y="68" class="mono" font-size="13" font-weight="700" fill="#1A5FC4">Speedup</text>
-    <text x="556" y="88" class="mono" font-size="10.5" fill="#526075">10.4x Mali-G52</text>
-    <text x="556" y="104" class="mono" font-size="10.5" fill="#526075">126.8x Metal 3</text>
+    <rect x="540" y="0" width="164" height="118" rx="12" fill="#EAF2FE" stroke="#1D5FB8" stroke-width="1.2" stroke-opacity="0.38"/>
+    <g transform="translate(556.0 16.0) scale(1.083)" fill="#1D5FB8"><path d="M14 9h-4c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1zm-1 4h-2v-2h2v2zm8-3c0-.55-.45-1-1-1h-1V7c0-1.1-.9-2-2-2h-2V4c0-.55-.45-1-1-1s-1 .45-1 1v1h-2V4c0-.55-.45-1-1-1s-1 .45-1 1v1H7c-1.1 0-2 .9-2 2v2H4c-.55 0-1 .45-1 1s.45 1 1 1h1v2H4c-.55 0-1 .45-1 1s.45 1 1 1h1v2c0 1.1.9 2 2 2h2v1c0 .55.45 1 1 1s1-.45 1-1v-1h2v1c0 .55.45 1 1 1s1-.45 1-1v-1h2c1.1 0 2-.9 2-2v-2h1c.55 0 1-.45 1-1s-.45-1-1-1h-1v-2h1c.55 0 1-.45 1-1zm-5 7H8c-.55 0-1-.45-1-1V8c0-.55.45-1 1-1h8c.55 0 1 .45 1 1v8c0 .55-.45 1-1 1z"/></g>
+    <text x="556" y="68" class="mono" font-size="13" font-weight="700" fill="#1D5FB8">Speedup</text>
+    <text x="556" y="88" class="mono" font-size="10.5" fill="#526071">10.4x Mali-G52</text>
+    <text x="556" y="104" class="mono" font-size="10.5" fill="#526071">126.8x Metal 3</text>
   </g>
 
-  <line x1="48" y1="414" x2="752" y2="414" stroke="#D0DAE6" stroke-width="1.2"/>
-  <text x="48" y="446" class="sans" font-size="16" font-weight="650" fill="#161B26">Arpan Pathak</text>
-  <text x="752" y="446" text-anchor="end" class="mono" font-size="12" fill="#526075">Verified on Orange Pi 3B (RK3566) &amp; macOS Metal 3</text>
+  <line x1="48" y1="414" x2="752" y2="414" stroke="#D8E0EA" stroke-width="1.2"/>
+  <text x="48" y="446" class="sans" font-size="16" font-weight="650" fill="#1E293B">Arpan Pathak</text>
+  <text x="752" y="446" text-anchor="end" class="mono" font-size="12" fill="#526071">Verified on Orange Pi 3B (RK3566) &amp; macOS Metal 3</text>
 </svg>

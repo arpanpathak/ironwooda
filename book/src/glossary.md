@@ -1,6 +1,6 @@
 # Glossary
 
-This reference defines the hardware, operating system, and GPU computing acronyms used throughout the book.
+Hardware, operating system, and GPU computing terms used across this specification.
 
 <div class="md-glossary-term" id="term-abi">
 <h3><span class="md-term-chip">ABI</span> <span class="md-term-full">Application Binary Interface</span></h3>

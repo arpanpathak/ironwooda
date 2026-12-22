@@ -108,36 +108,36 @@ html.navy {
   --table-alternate-bg: #082035;
 }
 
-/* 2. Material Deep Ocean (coal: default dark #0F111A) */
+/* 2. Material Deep Ocean (coal: calm low-glare twilight slate #161B26) */
 html.coal {
-  --bg: #0F111A;
-  --fg: #EDF2FA;
-  --sidebar-bg: #090B10;
-  --sidebar-fg: #A1A9BC;
-  --sidebar-non-existant: #5A627D;
-  --sidebar-active: #89B4FA;
-  --sidebar-spacer: #1B1F30;
-  --scrollbar: #252C42;
-  --icons: #8C9AB8;
-  --icons-hover: #89D8D3;
-  --links: #89B4FA;
-  --inline-code-color: #89D8D3;
-  --theme-popup-bg: #151926;
-  --theme-popup-border: #252E45;
-  --theme-hover: #1E273D;
-  --quote-bg: #141926;
-  --quote-border: #89B4FA;
+  --bg: #161B26;
+  --fg: #E5ECF4;
+  --sidebar-bg: #111620;
+  --sidebar-fg: #A3B2C7;
+  --sidebar-non-existant: #64748B;
+  --sidebar-active: #7EB8F7;
+  --sidebar-spacer: #232C40;
+  --scrollbar: #2D3852;
+  --icons: #94A3B8;
+  --icons-hover: #5ED1C4;
+  --links: #7EB8F7;
+  --inline-code-color: #5ED1C4;
+  --theme-popup-bg: #1C2333;
+  --theme-popup-border: #2E3A54;
+  --theme-hover: #253047;
+  --quote-bg: #1B2232;
+  --quote-border: #7EB8F7;
 
-  --ink: #EDF2FA;
-  --ink-soft: #D5DFEE;
-  --muted: #C0CCDE;
-  --accent: #89B4FA;
-  --accent-ink: #B7D2FC;
-  --paper: #0F111A;
-  --wash: rgba(137, 180, 250, 0.06);
-  --hairline: #242E45;
-  --code-bg: #141826;
-  --sidebar-surface: #090B10;
+  --ink: #E5ECF4;
+  --ink-soft: #CBD5E1;
+  --muted: #A6B6CC;
+  --accent: #7EB8F7;
+  --accent-ink: #A9D1FC;
+  --paper: #161B26;
+  --wash: rgba(126, 184, 247, 0.07);
+  --hairline: #2C374F;
+  --code-bg: #1B2130;
+  --sidebar-surface: #111620;
 
   --key: rgba(137, 180, 250, 0.055);
   --key-line: #242E45;
@@ -238,6 +238,12 @@ html.coal .content h3, html.navy .content h3, html.ayu .content h3 { color: #A9C
 html.rust {
   --paper: var(--bg);
   --sidebar-surface: var(--sidebar-bg);
+}
+
+html.rust .content figure img,
+html.rust .content img.plate,
+html.rust .content img.cover {
+  filter: sepia(0.11) brightness(0.98);
 }
 
 body {
