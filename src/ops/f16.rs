@@ -39,18 +39,25 @@ pub fn f32_to_f16(value: f32) -> u16 {
         return sign | F16_EXP_INF_NAN | nan_bit;
     }
 
-    let half_exp = exp - F32_EXP_BIAS + F16_EXP_BIAS;
+    let mut half_exp = exp - F32_EXP_BIAS + F16_EXP_BIAS;
 
     if half_exp <= 0 {
         return sign;
+    }
+
+    let mut rounded_frac = (frac + 0x1000) >> 13;
+
+    // Handle mantissa rounding carry (for example, 0.4999 rounds to 0.5000, not 0.2500).
+    if rounded_frac == 0x0400 {
+        rounded_frac = 0;
+        half_exp += 1;
     }
 
     if half_exp >= 31 {
         return sign | F16_EXP_INF_NAN;
     }
 
-    let rounded_frac = ((frac + 0x1000) >> 13) as u16 & 0x03ff;
-    sign | ((half_exp as u16) << 10) | rounded_frac
+    sign | ((half_exp as u16) << 10) | (rounded_frac as u16)
 }
 
 /// Decodes an IEEE 754 binary16 (`u16`) bit pattern produced by [`f32_to_f16`] back into `f32`.

@@ -2,14 +2,14 @@
 set -euo pipefail
 
 if [ $# -lt 1 ]; then
-    echo "Usage: $0 <user@orangepi-host> [remote-dir]"
-    echo "Example: $0 voltforge@192.168.0.51 ~/ironwooda"
+    echo "Usage: $0 <user>@<board-host> [remote-dir]"
+    echo "Example: $0 user@orangepi.local ~/ironwooda"
     exit 1
 fi
 
 HOST="$1"
 REMOTE_DIR="${2:-~/ironwooda}"
-SSH_OPTS="${SSH_OPTS:--i ~/.ssh/thor_key}"
+SSH_OPTS="${SSH_OPTS:-}"
 
 echo "Syncing ironwooda to ${HOST}:${REMOTE_DIR} ..."
 rsync -avz --delete \

@@ -10,6 +10,8 @@ build-dir = "book"
 create-missing = true
 
 [output.html]
+site-url = "/ironwooda/"
+git-repository-url = "https://github.com/arpanpathak/ironwooda"
 additional-css = ["theme/custom.css"]
 additional-js = ["theme/figures.js"]
 default-theme = "coal"

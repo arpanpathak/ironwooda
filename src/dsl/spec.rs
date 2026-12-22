@@ -162,6 +162,8 @@ pub enum KernelBody {
         /// Algebraic [`Expr`] evaluated per `(row, col)` cell.
         expr: Expr,
     },
+    /// Custom thread-indexed kernel body declared via [`crate::kernel!`].
+    Custom(String),
 }
 
 /// Complete portable compute kernel specification lowered to GLSL 3.10 ES or Apple Metal 3.
@@ -268,6 +270,21 @@ impl KernelSpec {
         .uniform::<u32>("m")
         .uniform::<u32>("n")
         .id_2d("col", "row")
+    }
+
+    /// Starts an empty custom kernel specification with block extents `(x, y, z)`.
+    ///
+    /// Used by [`crate::kernel!`]; attach statements with [`KernelSpec::custom_body`].
+    #[doc(hidden)]
+    pub fn custom_empty(x: u32, y: u32, z: u32) -> Self {
+        Self::new(x, y, z, KernelBody::Custom(String::new()))
+    }
+
+    /// Sets the custom kernel body statements (used by [`crate::kernel!`]).
+    #[doc(hidden)]
+    pub fn custom_body(mut self, statements: impl Into<String>) -> Self {
+        self.body = KernelBody::Custom(statements.into());
+        self
     }
 
     /// Starts a custom kernel specification with workgroup dimensions `(x, y, z)` and `body`.

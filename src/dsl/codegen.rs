@@ -175,6 +175,12 @@ fn emit_body(out: &mut String, body: &KernelBody, coords: &CoordinateMode, lang:
             let _ = writeln!(out, "        {dst}[{row_idx} * {n} + {col_idx}] = {val};");
             let _ = writeln!(out, "    }}");
         }
+        KernelBody::Custom(raw) => {
+            out.push_str(raw);
+            if !raw.ends_with('\n') {
+                out.push('\n');
+            }
+        }
     }
 }
 

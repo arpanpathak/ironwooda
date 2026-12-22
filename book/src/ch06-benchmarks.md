@@ -2,7 +2,7 @@
 
 <img class="plate" src="art/ch06-plate.svg" alt="Chapter 06: Benchmarks, measured 1024x1024 GEMM throughput, and silicon ALU counts">
 
-Systems claims stand only on reproducible measurements. Tables 6-1 and 6-2 record the live benchmark results captured by running `cargo run --release --example matmul` on both hardware targets: the **Orange Pi 3B** (ARM Mali-G52 2EE over SSH) and the **MacBookPro16,2** (Intel Iris Plus G7 under macOS Metal 3), together with live sysfs and SMC telemetry.
+Systems claims stand only on reproducible measurements. Tables 6-1 and 6-2 record the benchmark results from `cargo run --release --example matmul` on both hardware targets: the **Orange Pi 3B** (ARM Mali-G52 2EE, Linux DRM/Mesa) and the **MacBookPro16,2** (Intel Iris Plus G7, macOS Metal 3), together with sysfs and SMC telemetry.
 
 ## 6.1 Measurement Methodology and Verification Contract
 
@@ -11,7 +11,7 @@ Four measurement rules are enforced in `examples/matmul.rs` for every timing ent
 1. **Multi-Core CPU Baseline:** Both single-core (`1-core ikj`) and all-core parallel (`4-core` on Orange Pi 3B; `8-thread` on MacBookPro16,2) CPU implementations are measured so GPU speedups are evaluated against full host CPU utilization, not only a single thread.
 2. **Warmup Before Timing:** Each kernel executes one complete unmeasured warmup pass before the timed loop starts, stabilizing Linux `simple_ondemand` DVFS frequency (`200 MHz` -> `800 MHz`), Metal pipeline caches, and L2 residency.
 3. **Full End-to-End Synchronization:** Every GPU timing window includes full hardware synchronization (`glFinish()` on Linux GLES; `waitUntilCompleted` on macOS Metal), preventing asynchronous command-queue submission from disguising execution latency.
-4. **Element-by-Element Numerical Verification:** Every matrix output is read back to host memory and checked against the CPU `f32` reference via `Matrix::max_diff`. All entries below passed with **`max_err = 0.00e0`**.
+4. **Element-by-Element Numerical Verification:** Every matrix output is read back to host memory and checked against the CPU `f32` reference for both exact binary fractions (`0.00e0` error) and deterministic pseudo-random non-exact `f32` inputs in `[-0.5, 0.5]` (`max_err` and relative L2 error `||C_gpu - C_cpu||_2 / ||C_cpu||_2`).
 
 <figure>
 <img src="figures/ch06_speedup_chart.svg" alt="Measured 1024x1024 Matrix Multiplication throughput chart comparing Orange Pi 3B Mali-G52 and macOS Metal 3 with ALU counts and verified telemetry"/>
@@ -19,7 +19,9 @@ Four measurement rules are enforced in `examples/matmul.rs` for every timing ent
 
 ## 6.2 Embedded ARM Testbed: Orange Pi 3B (RK3566 / Mali-G52 2EE)
 
-Measured live over SSH (`./scripts/deploy_opi.sh voltforge@192.168.0.51`) on Linux `6.18.45-current-rockchip64` with Mesa `26.0.8` Panfrost (`Mali-G52 r1 MC1`, 1 shader core, 8-wide warps). Sampling sysfs across 63 intervals during `matmul` recorded `devfreq` stepping from `200 MHz` to `800 MHz`, RK809 regulator `vdd_gpu` stepping from `0.85 V` to `1.00 V`, `gpu_thermal` rising from `46.1 C` to `54.4 C`, and `cpu_thermal` rising from `50.0 C` to `59.4 C`.
+Target environment: Linux `6.18.45-current-rockchip64` with Mesa `26.0.8` Panfrost (`Mali-G52 r1 MC1`, 1 shader core, 8-wide warps). Sampling `/sys/class/devfreq/fde60000.gpu/cur_freq` every `50 ms` across a full `matmul` run yields `240 / 253` active GPU samples locked at **`800 MHz`** (the maximum clock of the RK3566 Mali-G52 2EE), RK809 regulator `vdd_gpu` stepping from `0.85 V` to `1.00 V`, and `gpu_thermal` remaining within `49.4 - 54.4 C` with zero thermal throttling. At `800 MHz`, theoretical peak throughput is `25.60 GFLOP/s` (`f32`) and `51.20 GFLOP/s` (`f16`); the `32 x 32` register-tiled kernels reach **`32.1% - 32.8%` of FP32 peak** (`8.23 - 8.40 GFLOP/s`) and **`21.8% - 22.6%` of FP16 peak** (`11.15 - 11.57 GFLOP/s`).
+
+On deterministic pseudo-random non-exact `f32` matrices (`[-0.5, 0.5]`), `f32` GPU kernels match the host `f32` CPU reference within `max_err = 1.43e-6` (`256`), `2.86e-6` (`512`), and `4.77e-6` (`1024`, `rel_l2 = 2.30e-7`), while packed `f16x2` registers expected IEEE 754 binary16 rounding error scaling as `sqrt(K) * eps_f16`: `rel_l2 = 2.37e-3` (`256`), `3.32e-3` (`512`), and `4.69e-3` (`1024`, `max_err = 1.36e-1`). Exact binary-fraction matrices verify at `max_err = 0.00e0`.
 
 **Table 6-1. Measured Orange Pi 3B Matrix Multiplication latency, throughput, and speedups (`max_err = 0.00e0`).**
 
@@ -98,8 +100,8 @@ RUSTFLAGS="-D warnings" cargo test --all-targets
 cargo run --release --example quickstart
 cargo run --release --example matmul
 
-# 2. Live Orange Pi 3B deployment, bare-metal panfrost probe, and Mali-G52 benchmark
-./scripts/deploy_opi.sh voltforge@192.168.0.51
+# 2. Orange Pi 3B deployment, bare-metal panfrost probe, and Mali-G52 benchmark
+./scripts/deploy_opi.sh <user>@<board-host>
 ```
 
 <div class="callout summary">
