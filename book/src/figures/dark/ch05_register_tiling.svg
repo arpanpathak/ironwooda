@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 596" width="800" height="596">
   <style>
-    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #F8FAFC; }
-    .paper { fill: #12161F; }
-    .frame { fill: #12161F; stroke: #3E4C66; stroke-width: 1.2; }
-    .card { fill: #1E2636; stroke: #4E6080; stroke-width: 1; }
-    .hair { stroke: #3E4C66; stroke-width: 1.2; fill: none; }
-    .muted { fill: #D8E0EE; }
-    .ink { fill: #F8FAFC; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #E5ECF4; }
+    .paper { fill: #1B2130; }
+    .frame { fill: #1B2130; stroke: #36435E; stroke-width: 1.2; }
+    .card { fill: #242C3E; stroke: #3A4763; stroke-width: 1; }
+    .hair { stroke: #36435E; stroke-width: 1.2; fill: none; }
+    .muted { fill: #A6B6CC; }
+    .ink { fill: #E5ECF4; }
     .title { font-size: 17.5px; font-weight: 650; }
     .head { font-size: 15.5px; font-weight: 650; }
     .name { font-size: 15px; font-weight: 650; }
@@ -17,68 +17,68 @@
     .small { font-size: 12px; }
     .note { font-size: 13.5px; }
     .noteb { font-size: 13.5px; font-weight: 650; }
-    .sub, .small, .note { fill: #D8E0EE; }
-    .c-blue { fill: #182B49; stroke: #93C5FD; stroke-opacity: 0.48; stroke-width: 1.2; }
-    .m-blue { fill: #1E3A63; stroke: #93C5FD; stroke-opacity: 0.78; stroke-width: 1.2; }
-    .a-blue { fill: #93C5FD; }
-    .t-blue { fill: #93C5FD; }
-    .w-blue { stroke: #93C5FD; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
-    .o-blue { stroke: #93C5FD; fill: none; stroke-width: 1.5; }
-    .h-blue { stroke: #93C5FD; stroke-width: 1.4; }
-    .c-green { fill: #133328; stroke: #86EFAC; stroke-opacity: 0.48; stroke-width: 1.2; }
-    .m-green { fill: #184D3B; stroke: #86EFAC; stroke-opacity: 0.78; stroke-width: 1.2; }
-    .a-green { fill: #86EFAC; }
-    .t-green { fill: #86EFAC; }
-    .w-green { stroke: #86EFAC; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
-    .o-green { stroke: #86EFAC; fill: none; stroke-width: 1.5; }
-    .h-green { stroke: #86EFAC; stroke-width: 1.4; }
-    .c-amber { fill: #34250F; stroke: #FDE078; stroke-opacity: 0.48; stroke-width: 1.2; }
-    .m-amber { fill: #4F3814; stroke: #FDE078; stroke-opacity: 0.78; stroke-width: 1.2; }
-    .a-amber { fill: #FDE078; }
-    .t-amber { fill: #FDE078; }
-    .w-amber { stroke: #FDE078; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
-    .o-amber { stroke: #FDE078; fill: none; stroke-width: 1.5; }
-    .h-amber { stroke: #FDE078; stroke-width: 1.4; }
-    .c-red { fill: #3A1B23; stroke: #FDA4AF; stroke-opacity: 0.48; stroke-width: 1.2; }
-    .m-red { fill: #582430; stroke: #FDA4AF; stroke-opacity: 0.78; stroke-width: 1.2; }
-    .a-red { fill: #FDA4AF; }
-    .t-red { fill: #FDA4AF; }
-    .w-red { stroke: #FDA4AF; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
-    .o-red { stroke: #FDA4AF; fill: none; stroke-width: 1.5; }
-    .h-red { stroke: #FDA4AF; stroke-width: 1.4; }
-    .c-purple { fill: #261E47; stroke: #DDD6FE; stroke-opacity: 0.48; stroke-width: 1.2; }
-    .m-purple { fill: #382B6B; stroke: #DDD6FE; stroke-opacity: 0.78; stroke-width: 1.2; }
-    .a-purple { fill: #DDD6FE; }
-    .t-purple { fill: #DDD6FE; }
-    .w-purple { stroke: #DDD6FE; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
-    .o-purple { stroke: #DDD6FE; fill: none; stroke-width: 1.5; }
-    .h-purple { stroke: #DDD6FE; stroke-width: 1.4; }
-    .c-teal { fill: #113136; stroke: #5EEAD4; stroke-opacity: 0.48; stroke-width: 1.2; }
-    .m-teal { fill: #164A52; stroke: #5EEAD4; stroke-opacity: 0.78; stroke-width: 1.2; }
-    .a-teal { fill: #5EEAD4; }
-    .t-teal { fill: #5EEAD4; }
-    .w-teal { stroke: #5EEAD4; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
-    .o-teal { stroke: #5EEAD4; fill: none; stroke-width: 1.5; }
-    .h-teal { stroke: #5EEAD4; stroke-width: 1.4; }
-    .c-gray { fill: #1E2534; stroke: #D8E0EE; stroke-opacity: 0.48; stroke-width: 1.2; }
-    .m-gray { fill: #2C364A; stroke: #D8E0EE; stroke-opacity: 0.78; stroke-width: 1.2; }
-    .a-gray { fill: #D8E0EE; }
-    .t-gray { fill: #D8E0EE; }
-    .w-gray { stroke: #D8E0EE; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
-    .o-gray { stroke: #D8E0EE; fill: none; stroke-width: 1.5; }
-    .h-gray { stroke: #D8E0EE; stroke-width: 1.4; }
-    .c-wire { fill: #1E2534; }
-    .m-wire { fill: #2C364A; }
-    .a-wire { fill: #CBD5E1; }
-    .t-wire { fill: #CBD5E1; }
-    .w-wire { stroke: #CBD5E1; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
-    .o-wire { stroke: #CBD5E1; fill: none; stroke-width: 1.5; }
-    .h-wire { stroke: #CBD5E1; stroke-width: 1.4; }
+    .sub, .small, .note { fill: #A6B6CC; }
+    .c-blue { fill: #1F3350; stroke: #7EB8F7; stroke-opacity: 0.36; stroke-width: 1.05; }
+    .m-blue { fill: #2A446B; stroke: #7EB8F7; stroke-opacity: 0.58; stroke-width: 1.05; }
+    .a-blue { fill: #7EB8F7; }
+    .t-blue { fill: #7EB8F7; }
+    .w-blue { stroke: #7EB8F7; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-blue { stroke: #7EB8F7; fill: none; stroke-width: 1.5; }
+    .h-blue { stroke: #7EB8F7; stroke-width: 1.4; }
+    .c-green { fill: #1D392E; stroke: #7AD99E; stroke-opacity: 0.36; stroke-width: 1.05; }
+    .m-green { fill: #264D3E; stroke: #7AD99E; stroke-opacity: 0.58; stroke-width: 1.05; }
+    .a-green { fill: #7AD99E; }
+    .t-green { fill: #7AD99E; }
+    .w-green { stroke: #7AD99E; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-green { stroke: #7AD99E; fill: none; stroke-width: 1.5; }
+    .h-green { stroke: #7AD99E; stroke-width: 1.4; }
+    .c-amber { fill: #3B2E1B; stroke: #E6BA6E; stroke-opacity: 0.36; stroke-width: 1.05; }
+    .m-amber { fill: #4F3D24; stroke: #E6BA6E; stroke-opacity: 0.58; stroke-width: 1.05; }
+    .a-amber { fill: #E6BA6E; }
+    .t-amber { fill: #E6BA6E; }
+    .w-amber { stroke: #E6BA6E; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-amber { stroke: #E6BA6E; fill: none; stroke-width: 1.5; }
+    .h-amber { stroke: #E6BA6E; stroke-width: 1.4; }
+    .c-red { fill: #3F232A; stroke: #EC95A0; stroke-opacity: 0.36; stroke-width: 1.05; }
+    .m-red { fill: #542F38; stroke: #EC95A0; stroke-opacity: 0.58; stroke-width: 1.05; }
+    .a-red { fill: #EC95A0; }
+    .t-red { fill: #EC95A0; }
+    .w-red { stroke: #EC95A0; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-red { stroke: #EC95A0; fill: none; stroke-width: 1.5; }
+    .h-red { stroke: #EC95A0; stroke-width: 1.4; }
+    .c-purple { fill: #2D264C; stroke: #BCA9FA; stroke-opacity: 0.36; stroke-width: 1.05; }
+    .m-purple { fill: #3C3366; stroke: #BCA9FA; stroke-opacity: 0.58; stroke-width: 1.05; }
+    .a-purple { fill: #BCA9FA; }
+    .t-purple { fill: #BCA9FA; }
+    .w-purple { stroke: #BCA9FA; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-purple { stroke: #BCA9FA; fill: none; stroke-width: 1.5; }
+    .h-purple { stroke: #BCA9FA; stroke-width: 1.4; }
+    .c-teal { fill: #18383E; stroke: #5ED1C4; stroke-opacity: 0.36; stroke-width: 1.05; }
+    .m-teal { fill: #214C54; stroke: #5ED1C4; stroke-opacity: 0.58; stroke-width: 1.05; }
+    .a-teal { fill: #5ED1C4; }
+    .t-teal { fill: #5ED1C4; }
+    .w-teal { stroke: #5ED1C4; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-teal { stroke: #5ED1C4; fill: none; stroke-width: 1.5; }
+    .h-teal { stroke: #5ED1C4; stroke-width: 1.4; }
+    .c-gray { fill: #232B3C; stroke: #A6B6CC; stroke-opacity: 0.36; stroke-width: 1.05; }
+    .m-gray { fill: #2F3A52; stroke: #A6B6CC; stroke-opacity: 0.58; stroke-width: 1.05; }
+    .a-gray { fill: #A6B6CC; }
+    .t-gray { fill: #A6B6CC; }
+    .w-gray { stroke: #A6B6CC; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-gray { stroke: #A6B6CC; fill: none; stroke-width: 1.5; }
+    .h-gray { stroke: #A6B6CC; stroke-width: 1.4; }
+    .c-wire { fill: #232B3C; }
+    .m-wire { fill: #2F3A52; }
+    .a-wire { fill: #8FA3BE; }
+    .t-wire { fill: #8FA3BE; }
+    .w-wire { stroke: #8FA3BE; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-wire { stroke: #8FA3BE; fill: none; stroke-width: 1.5; }
+    .h-wire { stroke: #8FA3BE; stroke-width: 1.4; }
   </style>
   <defs>
     <filter id="lift" x="-10%" y="-15%" width="120%" height="140%">
-      <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#000000" flood-opacity="0.35"/>
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.24"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#090D16" flood-opacity="0.28"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#090D16" flood-opacity="0.20"/>
     </filter>
   </defs>
 <rect x="0.5" y="0.5" width="799" height="595" rx="16" class="frame"/>
@@ -160,13 +160,13 @@
 <g transform="translate(44.0 271.0) scale(0.792)" class="a-gray"><path d="M3 18c0 .55.45 1 1 1h5v-2H4c-.55 0-1 .45-1 1zM3 6c0 .55.45 1 1 1h9V5H4c-.55 0-1 .45-1 1zm10 14v-1h7c.55 0 1-.45 1-1s-.45-1-1-1h-7v-1c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1zM7 10v1H4c-.55 0-1 .45-1 1s.45 1 1 1h3v1c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1zm14 2c0-.55-.45-1-1-1h-9v2h9c.55 0 1-.45 1-1zm-5-3c.55 0 1-.45 1-1V7h3c.55 0 1-.45 1-1s-.45-1-1-1h-3V4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .55.45 1 1 1z"/></g>
 <text x="70.0" y="286.0" class="head">Traffic Reduction per 1024x1024 GEMM</text>
 <rect x="44.0" y="298.0" width="170.0" height="34.0" rx="6" class="card" filter="url(#lift)"/>
-<text x="129.0" y="319.1" class="monob" text-anchor="middle" data-fit="49.0,209.0">Naive: 0.25 F/B</text>
+<text x="129.0" y="319.0" class="small" text-anchor="middle" data-fit="49.0,209.0">Naive: 0.25 F/B</text>
 <rect x="224.0" y="298.0" width="170.0" height="34.0" rx="6" class="card" filter="url(#lift)"/>
-<text x="309.0" y="319.1" class="monob" text-anchor="middle" data-fit="229.0,389.0">8x8 Tile: 2.0 F/B</text>
+<text x="309.0" y="319.0" class="small" text-anchor="middle" data-fit="229.0,389.0">8x8 Tile: 2.0 F/B</text>
 <rect x="404.0" y="298.0" width="172.0" height="34.0" rx="6" class="card" filter="url(#lift)"/>
-<text x="490.0" y="319.1" class="monob" text-anchor="middle" data-fit="409.0,571.0">Reg32 f32: 8.0 F/B</text>
+<text x="490.0" y="319.0" class="small" text-anchor="middle" data-fit="409.0,571.0">Reg32 f32: 8.0 F/B</text>
 <rect x="586.0" y="298.0" width="170.0" height="34.0" rx="6" class="card" filter="url(#lift)"/>
-<text x="671.0" y="319.1" class="monob" text-anchor="middle" data-fit="591.0,751.0">Reg32 f16: 16.0 F/B</text>
+<text x="671.0" y="319.0" class="small" text-anchor="middle" data-fit="591.0,751.0">Reg32 f16: 16.0 F/B</text>
 </g>
 <rect x="28" y="476" width="744" height="96" rx="12" class="c-gray"/>
 <g transform="translate(42 488) scale(0.833)" class="a-gray"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 15c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1s1 .45 1 1v4c0 .55-.45 1-1 1zm1-8h-2V7h2v2z"/></g>

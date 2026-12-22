@@ -191,8 +191,15 @@
   }
 
   function initAll() {
+    applyFigures(false);
     initSectionIcons();
     initGlossaryLinks();
+    var themeList = document.getElementById('mdbook-theme-list');
+    if (themeList) {
+      themeList.addEventListener('click', function () {
+        requestAnimationFrame(function () { applyFigures(false); });
+      });
+    }
   }
 
   applyFigures(false);
@@ -203,7 +210,8 @@
   }
 
   new MutationObserver(function () { applyFigures(false); })
-    .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+  window.addEventListener('pageshow', function () { applyFigures(false); });
   window.addEventListener('beforeprint', function () { applyFigures(true); });
   window.addEventListener('afterprint', function () { applyFigures(false); });
 })();
