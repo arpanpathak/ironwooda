@@ -1,9 +1,44 @@
 // Ironwooda Companion Book Interactive Helpers:
-// 1. Swaps light and dark SVG figures and chapter plates to match active theme (always light for print).
-// 2. Injects domain-accurate Material Design SVG icons into chapter h2 headings.
-// 3. Auto-links GPU & systems acronyms in prose/code to glossary.html with instant tooltips.
+// 1. Inlines SVG figures and section diagrams so CSS custom properties adapt live to all 5 themes
+//    (light, rust, coal, navy, ayu), with static dark-image fallback when opened over file://.
+// 2. Injects domain-accurate Material Design SVG icons into h2 headings.
+// 3. Auto-links GPU and systems acronyms in prose to glossary.html with tooltips.
 (function () {
   var DARK_THEMES = ['coal', 'navy', 'ayu'];
+  var svgCounter = 0;
+
+  // Maps light plate hex attributes to theme-adaptive CSS variables for all 5 mdBook themes.
+  var PLATE_FILL_MAP = {
+    '#FAFBFD': 'var(--svg-paper)',
+    '#FFFFFF': 'var(--svg-card)',
+    '#1E293B': 'var(--svg-ink)',
+    '#526071': 'var(--svg-muted)',
+    '#D8E0EA': 'var(--svg-hair)',
+    '#EAF2FE': 'var(--svg-blue-bg)',
+    '#1D5FB8': 'var(--svg-blue-fg)',
+    '#E4F6F4': 'var(--svg-teal-bg)',
+    '#0E7268': 'var(--svg-teal-fg)',
+    '#FDF3DF': 'var(--svg-amber-bg)',
+    '#9E5A08': 'var(--svg-amber-fg)',
+    '#F0ECFE': 'var(--svg-purple-bg)',
+    '#5E3FC2': 'var(--svg-purple-fg)',
+    '#FCECE9': 'var(--svg-red-bg)',
+    '#B83526': 'var(--svg-red-fg)',
+    '#E6F5EC': 'var(--svg-green-bg)',
+    '#18763C': 'var(--svg-green-fg)'
+  };
+
+  var PLATE_STROKE_MAP = {
+    '#D8E0EA': 'var(--svg-hair)',
+    '#EDF1F7': 'var(--svg-grid)',
+    '#526071': 'var(--svg-muted)',
+    '#1D5FB8': 'var(--svg-blue-fg)',
+    '#0E7268': 'var(--svg-teal-fg)',
+    '#9E5A08': 'var(--svg-amber-fg)',
+    '#5E3FC2': 'var(--svg-purple-fg)',
+    '#B83526': 'var(--svg-red-fg)',
+    '#18763C': 'var(--svg-green-fg)'
+  };
 
   function isDark() {
     var classes = document.documentElement.classList;
@@ -15,7 +50,7 @@
       (window.matchMedia && window.matchMedia('print').matches);
   }
 
-  function applyFigures(forceLight) {
+  function fallbackSwapImages(forceLight) {
     var dark = !forceLight && !isPrintPage() && isDark();
     document.querySelectorAll('img[src*="figures/"]').forEach(function (img) {
       var current = img.getAttribute('src');
@@ -25,10 +60,109 @@
     });
     document.querySelectorAll('img[src*="art/"]').forEach(function (img) {
       var current = img.getAttribute('src');
-      if (current.indexOf('plate') === -1 && current.indexOf('cover.svg') === -1) return;
+      if (current.indexOf('plate') === -1) return;
       var light = current.replace('art/dark/', 'art/');
       var wanted = dark ? light.replace('art/', 'art/dark/') : light;
       if (wanted !== current) img.setAttribute('src', wanted);
+    });
+  }
+
+  function namespaceSvgIds(svgEl, prefix) {
+    var ids = {};
+    svgEl.querySelectorAll('[id]').forEach(function (el) {
+      var oldId = el.getAttribute('id');
+      var newId = prefix + '-' + oldId;
+      ids[oldId] = newId;
+      el.setAttribute('id', newId);
+    });
+    var keys = Object.keys(ids);
+    if (!keys.length) return;
+    svgEl.querySelectorAll('*').forEach(function (el) {
+      for (var i = 0; i < el.attributes.length; i++) {
+        var attr = el.attributes[i];
+        if (attr.value && attr.value.indexOf('url(#') !== -1) {
+          var updated = attr.value.replace(/url\(#([^)]+)\)/g, function (match, id) {
+            return ids[id] ? 'url(#' + ids[id] + ')' : match;
+          });
+          if (updated !== attr.value) el.setAttribute(attr.name, updated);
+        }
+      }
+    });
+  }
+
+  function adaptPlateAttributes(svgEl) {
+    svgEl.querySelectorAll('*').forEach(function (el) {
+      var fill = el.getAttribute('fill');
+      if (fill) {
+        var mappedFill = PLATE_FILL_MAP[fill.toUpperCase()];
+        if (mappedFill) el.setAttribute('fill', mappedFill);
+      }
+      var stroke = el.getAttribute('stroke');
+      if (stroke) {
+        var mappedStroke = PLATE_STROKE_MAP[stroke.toUpperCase()];
+        if (mappedStroke) el.setAttribute('stroke', mappedStroke);
+      }
+    });
+  }
+
+  function inlineAdaptiveSvgs() {
+    if (window.location.protocol === 'file:' || typeof window.fetch !== 'function') {
+      fallbackSwapImages(false);
+      return;
+    }
+
+    var targets = Array.prototype.slice.call(
+      document.querySelectorAll('img[src*="figures/"], img.plate[src*="art/"]')
+    );
+
+    targets.forEach(function (img) {
+      if (img.dataset.iwInlining) return;
+      img.dataset.iwInlining = '1';
+
+      var rawSrc = img.getAttribute('src') || '';
+      var lightSrc = rawSrc.replace('figures/dark/', 'figures/').replace('art/dark/', 'art/');
+      var isPlate = img.classList.contains('plate') || lightSrc.indexOf('plate') !== -1;
+
+      fetch(lightSrc)
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.text();
+        })
+        .then(function (svgText) {
+          var doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
+          var svgEl = doc.documentElement;
+          if (!svgEl || svgEl.tagName.toLowerCase() !== 'svg') return;
+
+          svgCounter += 1;
+          namespaceSvgIds(svgEl, 'iw' + svgCounter);
+
+          // Remove unscoped inline <style> so SVG classes (.note, .card, text) never leak to host HTML.
+          svgEl.querySelectorAll('style').forEach(function (st) {
+            if (st.parentNode) st.parentNode.removeChild(st);
+          });
+
+          svgEl.classList.add('iw-svg');
+          if (isPlate) {
+            svgEl.classList.add('plate', 'iw-plate');
+            adaptPlateAttributes(svgEl);
+          } else {
+            svgEl.classList.add('iw-figure');
+          }
+
+          if (!svgEl.getAttribute('aria-label') && img.getAttribute('alt')) {
+            svgEl.setAttribute('aria-label', img.getAttribute('alt'));
+          }
+          svgEl.setAttribute('role', 'img');
+          svgEl.removeAttribute('width');
+          svgEl.removeAttribute('height');
+
+          if (img.parentNode) {
+            img.parentNode.replaceChild(svgEl, img);
+          }
+        })
+        .catch(function () {
+          fallbackSwapImages(false);
+        });
     });
   }
 
@@ -91,7 +225,7 @@
     var keys = Object.keys(GLOSSARY).sort(function (a, b) { return b.length - a.length; });
     var escaped = keys.map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
     var re = new RegExp('(^|[^A-Za-z0-9_])(' + escaped.join('|') + ')(?=$|[^A-Za-z0-9_])', 'g');
-    var SKIP_TAGS = { A: 1, PRE: 1, SCRIPT: 1, STYLE: 1, H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, BUTTON: 1 };
+    var SKIP_TAGS = { A: 1, PRE: 1, SCRIPT: 1, STYLE: 1, H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, BUTTON: 1, SVG: 1 };
 
     function makeLink(term) {
       var info = GLOSSARY[term];
@@ -103,7 +237,7 @@
       return a;
     }
 
-    function linkTextNode(tNode, extraClass) {
+    function linkTextNode(tNode) {
       var str = tNode.nodeValue;
       re.lastIndex = 0;
       if (!re.test(str)) return;
@@ -118,9 +252,7 @@
         if (termStart > lastIdx) {
           frag.appendChild(document.createTextNode(str.slice(lastIdx, termStart)));
         }
-        var link = makeLink(term);
-        if (extraClass) link.classList.add(extraClass);
-        frag.appendChild(link);
+        frag.appendChild(makeLink(term));
         lastIdx = termStart + term.length;
       }
       if (lastIdx < str.length) {
@@ -139,7 +271,8 @@
       var skip = false;
       var cur = parent;
       while (cur && cur !== main) {
-        if (SKIP_TAGS[cur.tagName] || cur.tagName === 'CODE') {
+        var tag = (cur.tagName || '').toUpperCase();
+        if (SKIP_TAGS[tag] || tag === 'CODE' || cur.namespaceURI === 'http://www.w3.org/2000/svg') {
           skip = true;
           break;
         }
@@ -147,7 +280,7 @@
       }
       if (!skip) textNodes.push(node);
     }
-    textNodes.forEach(function (tNode) { linkTextNode(tNode, null); });
+    textNodes.forEach(linkTextNode);
   }
 
   var ICONS = {
@@ -191,27 +324,26 @@
   }
 
   function initAll() {
-    applyFigures(false);
+    inlineAdaptiveSvgs();
     initSectionIcons();
     initGlossaryLinks();
     var themeList = document.getElementById('mdbook-theme-list');
     if (themeList) {
       themeList.addEventListener('click', function () {
-        requestAnimationFrame(function () { applyFigures(false); });
+        requestAnimationFrame(function () { fallbackSwapImages(false); });
       });
     }
   }
 
-  applyFigures(false);
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initAll);
   } else {
     initAll();
   }
 
-  new MutationObserver(function () { applyFigures(false); })
+  new MutationObserver(function () { fallbackSwapImages(false); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
-  window.addEventListener('pageshow', function () { applyFigures(false); });
-  window.addEventListener('beforeprint', function () { applyFigures(true); });
-  window.addEventListener('afterprint', function () { applyFigures(false); });
+  window.addEventListener('pageshow', function () { fallbackSwapImages(false); });
+  window.addEventListener('beforeprint', function () { fallbackSwapImages(true); });
+  window.addEventListener('afterprint', function () { fallbackSwapImages(false); });
 })();

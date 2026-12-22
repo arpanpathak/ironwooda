@@ -240,12 +240,6 @@ html.rust {
   --sidebar-surface: var(--sidebar-bg);
 }
 
-html.rust .content figure img,
-html.rust .content img.plate,
-html.rust .content img.cover {
-  filter: sepia(0.11) brightness(0.98);
-}
-
 body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -1107,5 +1101,287 @@ html.ayu .md-lang-chip.split {
   .content a.md-abbr-link {
     border-bottom: none !important;
     color: inherit !important;
+  }
+}
+
+/* ============================================================
+   Cover Hero (Official Ironwooda Logo) & 5-Theme Live-Adaptive SVGs
+   Every mdBook theme (light, rust, coal, navy, ayu) drives inline
+   SVG backgrounds, foregrounds, grids, and domain tones directly.
+   ============================================================ */
+
+.cover-hero {
+  text-align: center;
+  padding: 2.2em 1.8em 1.9em;
+  margin: 0.6em 0 1.8em;
+  border-radius: 18px;
+  background: var(--svg-paper);
+  border: 1px solid var(--hairline);
+}
+
+.cover-hero .cover-logo {
+  display: block;
+  width: 100%;
+  max-width: 580px;
+  height: auto;
+  margin: 0 auto 1.3em;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+}
+
+.cover-hero .cover-title {
+  margin: 0.2em 0 0.4em;
+  padding: 0;
+  border: none;
+  font-size: 1.75em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.cover-hero .cover-subtitle {
+  margin: 0 0 0.65em;
+  font-size: 1.04em;
+  color: var(--ink-soft);
+}
+
+.cover-hero .cover-meta {
+  margin: 0;
+  font-size: 0.84em;
+  font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace;
+  color: var(--muted);
+}
+
+/* 1. Light Theme (default daylight) */
+:root,
+html.light {
+  --svg-paper: #FAFBFD;
+  --svg-card: #FFFFFF;
+  --svg-ink: #1E293B;
+  --svg-muted: #526071;
+  --svg-hair: #D8E0EA;
+  --svg-grid: #EDF1F7;
+  --svg-wire: #64748B;
+  --svg-blue-bg: #EAF2FE;   --svg-blue-mid: #CFE1FC;   --svg-blue-fg: #1D5FB8;
+  --svg-green-bg: #E6F5EC;  --svg-green-mid: #C5E9D3;  --svg-green-fg: #18763C;
+  --svg-amber-bg: #FDF3DF;  --svg-amber-mid: #F9DFB0;  --svg-amber-fg: #9E5A08;
+  --svg-red-bg: #FCECE9;    --svg-red-mid: #F7CFC8;    --svg-red-fg: #B83526;
+  --svg-purple-bg: #F0ECFE; --svg-purple-mid: #DDD4FC; --svg-purple-fg: #5E3FC2;
+  --svg-teal-bg: #E4F6F4;   --svg-teal-mid: #BCE8E3;   --svg-teal-fg: #0E7268;
+  --svg-gray-bg: #F1F4F8;   --svg-gray-mid: #DFE5EE;   --svg-gray-fg: #526071;
+  --svg-box-stroke-op: 0.24;
+  --svg-mid-stroke-op: 0.36;
+}
+
+/* 2. Rust Theme (warm parchment sepia #E1E1DB) */
+html.rust {
+  --svg-paper: #E9E6DD;
+  --svg-card: #F3F0E8;
+  --svg-ink: #262420;
+  --svg-muted: #5C564B;
+  --svg-hair: #CBC5B7;
+  --svg-grid: #DDD8CA;
+  --svg-wire: #6E675A;
+  --svg-blue-bg: #DCE6F0;   --svg-blue-mid: #C4D6E8;   --svg-blue-fg: #1F5596;
+  --svg-green-bg: #DDEBE0;  --svg-green-mid: #C2DEC8;  --svg-green-fg: #1F6B3A;
+  --svg-amber-bg: #F2E5C9;  --svg-amber-mid: #E8D1A3;  --svg-amber-fg: #8C4E07;
+  --svg-red-bg: #F1DFD9;    --svg-red-mid: #E6C4B9;    --svg-red-fg: #A13022;
+  --svg-purple-bg: #E5E0F0; --svg-purple-mid: #D1C8E6; --svg-purple-fg: #5239A6;
+  --svg-teal-bg: #D9EAE7;   --svg-teal-mid: #BADBD5;   --svg-teal-fg: #0E635B;
+  --svg-gray-bg: #E2DED3;   --svg-gray-mid: #D4CFC2;   --svg-gray-fg: #5C564B;
+  --svg-box-stroke-op: 0.28;
+  --svg-mid-stroke-op: 0.42;
+}
+
+/* 3. Coal Theme (calm charcoal slate #161B26) */
+html.coal {
+  --svg-paper: #161B26;
+  --svg-card: #1F2636;
+  --svg-ink: #E5ECF4;
+  --svg-muted: #A6B6CC;
+  --svg-hair: #313E56;
+  --svg-grid: #1E2534;
+  --svg-wire: #8FA3BE;
+  --svg-blue-bg: #1E2F4A;   --svg-blue-mid: #283F63;   --svg-blue-fg: #7EB8F7;
+  --svg-green-bg: #1C362C;  --svg-green-mid: #254A3B;  --svg-green-fg: #7AD99E;
+  --svg-amber-bg: #362B1A;  --svg-amber-mid: #4A3A22;  --svg-amber-fg: #E6BA6E;
+  --svg-red-bg: #3A2229;    --svg-red-mid: #4F2D36;    --svg-red-fg: #EC95A0;
+  --svg-purple-bg: #292345; --svg-purple-mid: #38305E; --svg-purple-fg: #BCA9FA;
+  --svg-teal-bg: #17343B;   --svg-teal-mid: #204750;   --svg-teal-fg: #5ED1C4;
+  --svg-gray-bg: #1F2636;   --svg-gray-mid: #2B354B;   --svg-gray-fg: #A6B6CC;
+  --svg-box-stroke-op: 0.36;
+  --svg-mid-stroke-op: 0.54;
+}
+
+/* 4. Navy Theme (midnight ocean blue #011627) */
+html.navy {
+  --svg-paper: #041C32;
+  --svg-card: #092642;
+  --svg-ink: #E8F1FA;
+  --svg-muted: #98B5CE;
+  --svg-hair: #183B5B;
+  --svg-grid: #0A2540;
+  --svg-wire: #7FA5C7;
+  --svg-blue-bg: #0D3054;   --svg-blue-mid: #144170;   --svg-blue-fg: #82BCFA;
+  --svg-green-bg: #0B3630;  --svg-green-mid: #114B42;  --svg-green-fg: #7EE0A5;
+  --svg-amber-bg: #2B2A1A;  --svg-amber-mid: #3E3B22;  --svg-amber-fg: #EBC175;
+  --svg-red-bg: #2F1F2E;    --svg-red-mid: #442A40;    --svg-red-fg: #F09AA8;
+  --svg-purple-bg: #1B234D; --svg-purple-mid: #27326B; --svg-purple-fg: #C3B2FC;
+  --svg-teal-bg: #093542;   --svg-teal-mid: #0E4959;   --svg-teal-fg: #66D9CE;
+  --svg-gray-bg: #08233C;   --svg-gray-mid: #103252;   --svg-gray-fg: #98B5CE;
+  --svg-box-stroke-op: 0.38;
+  --svg-mid-stroke-op: 0.56;
+}
+
+/* 5. Ayu Theme (oceanic teal-slate #1B2B34) */
+html.ayu {
+  --svg-paper: #1B2B34;
+  --svg-card: #223540;
+  --svg-ink: #E6F0F5;
+  --svg-muted: #9DB4C2;
+  --svg-hair: #324D5E;
+  --svg-grid: #223642;
+  --svg-wire: #89A5B5;
+  --svg-blue-bg: #1F394D;   --svg-blue-mid: #284C66;   --svg-blue-fg: #7FC0F7;
+  --svg-green-bg: #1E3E37;  --svg-green-mid: #28544A;  --svg-green-fg: #82DBA5;
+  --svg-amber-bg: #3A3322;  --svg-amber-mid: #4E452D;  --svg-amber-fg: #ECC278;
+  --svg-red-bg: #3D2830;    --svg-red-mid: #523540;    --svg-red-fg: #F09CA6;
+  --svg-purple-bg: #2D2C4A; --svg-purple-mid: #3D3B63; --svg-purple-fg: #C0AFFA;
+  --svg-teal-bg: #193D43;   --svg-teal-mid: #225259;   --svg-teal-fg: #66D6CB;
+  --svg-gray-bg: #223540;   --svg-gray-mid: #2D4553;   --svg-gray-fg: #9DB4C2;
+  --svg-box-stroke-op: 0.36;
+  --svg-mid-stroke-op: 0.54;
+}
+
+/* Responsive sizing for inline SVGs */
+.content svg.iw-plate {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  margin: 0.6em 0 1.4em 0;
+}
+
+.content figure svg.iw-figure {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 16px;
+}
+
+@media (min-width: 1280px) {
+  .content figure svg.iw-figure {
+    width: calc(100% + 80px);
+    max-width: 920px;
+    margin-left: -40px;
+  }
+}
+
+@media (max-width: 700px) {
+  .content figure svg.iw-figure {
+    width: 680px;
+    max-width: none;
+  }
+}
+
+/* Scoped typography & live CSS-variable binding for all inlined figures and plates */
+svg.iw-svg text {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  fill: var(--svg-ink);
+}
+svg.iw-svg .sans {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+svg.iw-svg .mono {
+  font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace;
+}
+svg.iw-figure .title { font-size: 17.5px; font-weight: 650; }
+svg.iw-figure .head  { font-size: 15.5px; font-weight: 650; }
+svg.iw-figure .name  { font-size: 15px;   font-weight: 650; }
+svg.iw-figure .body  { font-size: 13.5px; }
+svg.iw-figure .sub   { font-size: 13px; }
+svg.iw-figure .mono  { font-size: 12.5px; }
+svg.iw-figure .monob { font-size: 12.5px; font-weight: 650; font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace; }
+svg.iw-figure .small { font-size: 12px; }
+svg.iw-figure .note  { font-size: 13.5px; }
+svg.iw-figure .noteb { font-size: 13.5px; font-weight: 650; }
+
+svg.iw-svg .paper { fill: var(--svg-paper) !important; }
+svg.iw-svg .frame { fill: var(--svg-paper) !important; stroke: var(--svg-hair) !important; stroke-width: 1.2; }
+svg.iw-svg .card { fill: var(--svg-card) !important; stroke: var(--svg-hair) !important; stroke-width: 1 !important; }
+svg.iw-svg .hair { stroke: var(--svg-hair) !important; stroke-width: 1.2; fill: none; }
+svg.iw-svg .ink { fill: var(--svg-ink) !important; }
+svg.iw-svg .muted,
+svg.iw-svg .sub,
+svg.iw-svg .small,
+svg.iw-svg .note { fill: var(--svg-muted) !important; }
+
+svg.iw-svg .c-blue, svg.iw-svg .c-green, svg.iw-svg .c-amber, svg.iw-svg .c-red, svg.iw-svg .c-purple, svg.iw-svg .c-teal { stroke-width: 1.05; }
+svg.iw-svg .m-blue, svg.iw-svg .m-green, svg.iw-svg .m-amber, svg.iw-svg .m-red, svg.iw-svg .m-purple, svg.iw-svg .m-teal { stroke-width: 1.05; }
+svg.iw-svg .w-blue, svg.iw-svg .w-green, svg.iw-svg .w-amber, svg.iw-svg .w-red, svg.iw-svg .w-purple, svg.iw-svg .w-teal, svg.iw-svg .w-gray, svg.iw-svg .w-wire { fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+svg.iw-svg .o-blue, svg.iw-svg .o-green, svg.iw-svg .o-amber, svg.iw-svg .o-red, svg.iw-svg .o-purple, svg.iw-svg .o-teal, svg.iw-svg .o-gray, svg.iw-svg .o-wire { fill: none; stroke-width: 1.5; }
+svg.iw-svg .h-blue, svg.iw-svg .h-green, svg.iw-svg .h-amber, svg.iw-svg .h-red, svg.iw-svg .h-purple, svg.iw-svg .h-teal, svg.iw-svg .h-gray, svg.iw-svg .h-wire { stroke-width: 1.4; }
+
+svg.iw-svg .c-blue { fill: var(--svg-blue-bg) !important; stroke: var(--svg-blue-fg) !important; stroke-opacity: var(--svg-box-stroke-op) !important; }
+svg.iw-svg .m-blue { fill: var(--svg-blue-mid) !important; stroke: var(--svg-blue-fg) !important; stroke-opacity: var(--svg-mid-stroke-op) !important; }
+svg.iw-svg .a-blue, svg.iw-svg .t-blue { fill: var(--svg-blue-fg) !important; }
+svg.iw-svg .w-blue, svg.iw-svg .o-blue, svg.iw-svg .h-blue { stroke: var(--svg-blue-fg) !important; }
+
+svg.iw-svg .c-green { fill: var(--svg-green-bg) !important; stroke: var(--svg-green-fg) !important; stroke-opacity: var(--svg-box-stroke-op) !important; }
+svg.iw-svg .m-green { fill: var(--svg-green-mid) !important; stroke: var(--svg-green-fg) !important; stroke-opacity: var(--svg-mid-stroke-op) !important; }
+svg.iw-svg .a-green, svg.iw-svg .t-green { fill: var(--svg-green-fg) !important; }
+svg.iw-svg .w-green, svg.iw-svg .o-green, svg.iw-svg .h-green { stroke: var(--svg-green-fg) !important; }
+
+svg.iw-svg .c-amber { fill: var(--svg-amber-bg) !important; stroke: var(--svg-amber-fg) !important; stroke-opacity: var(--svg-box-stroke-op) !important; }
+svg.iw-svg .m-amber { fill: var(--svg-amber-mid) !important; stroke: var(--svg-amber-fg) !important; stroke-opacity: var(--svg-mid-stroke-op) !important; }
+svg.iw-svg .a-amber, svg.iw-svg .t-amber { fill: var(--svg-amber-fg) !important; }
+svg.iw-svg .w-amber, svg.iw-svg .o-amber, svg.iw-svg .h-amber { stroke: var(--svg-amber-fg) !important; }
+
+svg.iw-svg .c-red { fill: var(--svg-red-bg) !important; stroke: var(--svg-red-fg) !important; stroke-opacity: var(--svg-box-stroke-op) !important; }
+svg.iw-svg .m-red { fill: var(--svg-red-mid) !important; stroke: var(--svg-red-fg) !important; stroke-opacity: var(--svg-mid-stroke-op) !important; }
+svg.iw-svg .a-red, svg.iw-svg .t-red { fill: var(--svg-red-fg) !important; }
+svg.iw-svg .w-red, svg.iw-svg .o-red, svg.iw-svg .h-red { stroke: var(--svg-red-fg) !important; }
+
+svg.iw-svg .c-purple { fill: var(--svg-purple-bg) !important; stroke: var(--svg-purple-fg) !important; stroke-opacity: var(--svg-box-stroke-op) !important; }
+svg.iw-svg .m-purple { fill: var(--svg-purple-mid) !important; stroke: var(--svg-purple-fg) !important; stroke-opacity: var(--svg-mid-stroke-op) !important; }
+svg.iw-svg .a-purple, svg.iw-svg .t-purple { fill: var(--svg-purple-fg) !important; }
+svg.iw-svg .w-purple, svg.iw-svg .o-purple, svg.iw-svg .h-purple { stroke: var(--svg-purple-fg) !important; }
+
+svg.iw-svg .c-teal { fill: var(--svg-teal-bg) !important; stroke: var(--svg-teal-fg) !important; stroke-opacity: var(--svg-box-stroke-op) !important; }
+svg.iw-svg .m-teal { fill: var(--svg-teal-mid) !important; stroke: var(--svg-teal-fg) !important; stroke-opacity: var(--svg-mid-stroke-op) !important; }
+svg.iw-svg .a-teal, svg.iw-svg .t-teal { fill: var(--svg-teal-fg) !important; }
+svg.iw-svg .w-teal, svg.iw-svg .o-teal, svg.iw-svg .h-teal { stroke: var(--svg-teal-fg) !important; }
+
+svg.iw-svg .c-gray { fill: var(--svg-gray-bg) !important; stroke: var(--svg-hair) !important; }
+svg.iw-svg .m-gray { fill: var(--svg-gray-mid) !important; stroke: var(--svg-hair) !important; }
+svg.iw-svg .a-gray, svg.iw-svg .t-gray { fill: var(--svg-gray-fg) !important; }
+svg.iw-svg .w-gray, svg.iw-svg .o-gray, svg.iw-svg .h-gray { stroke: var(--svg-gray-fg) !important; }
+
+svg.iw-svg .a-wire, svg.iw-svg .t-wire { fill: var(--svg-wire) !important; }
+svg.iw-svg .w-wire, svg.iw-svg .o-wire, svg.iw-svg .h-wire { stroke: var(--svg-wire) !important; }
+
+@media print {
+  :root, html, body, html.coal, html.navy, html.ayu, html.rust, html.light {
+    --svg-paper: #FFFFFF !important;
+    --svg-card: #FFFFFF !important;
+    --svg-ink: #1E293B !important;
+    --svg-muted: #526071 !important;
+    --svg-hair: #D8E0EA !important;
+    --svg-grid: #EDF1F7 !important;
+    --svg-wire: #64748B !important;
+    --svg-blue-bg: #EAF2FE !important;   --svg-blue-mid: #CFE1FC !important;   --svg-blue-fg: #1D5FB8 !important;
+    --svg-green-bg: #E6F5EC !important;  --svg-green-mid: #C5E9D3 !important;  --svg-green-fg: #18763C !important;
+    --svg-amber-bg: #FDF3DF !important;  --svg-amber-mid: #F9DFB0 !important;  --svg-amber-fg: #9E5A08 !important;
+    --svg-red-bg: #FCECE9 !important;    --svg-red-mid: #F7CFC8 !important;    --svg-red-fg: #B83526 !important;
+    --svg-purple-bg: #F0ECFE !important; --svg-purple-mid: #DDD4FC !important; --svg-purple-fg: #5E3FC2 !important;
+    --svg-teal-bg: #E4F6F4 !important;   --svg-teal-mid: #BCE8E3 !important;   --svg-teal-fg: #0E7268 !important;
+    --svg-gray-bg: #F1F4F8 !important;   --svg-gray-mid: #DFE5EE !important;   --svg-gray-fg: #526071 !important;
+  }
+
+  .content figure svg.iw-figure {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
   }
 }
