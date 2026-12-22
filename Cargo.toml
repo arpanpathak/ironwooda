@@ -1,0 +1,13 @@
+[package]
+name = "ironwooda"
+version = "0.2.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/arpanpathak/ironwooda"
+readme = "README.md"
+description = "Portable GPU compute runtime in Rust targeting Linux DRM/GLES (Mali, Mesa), macOS Metal 3, and multi-core CPUs."
+keywords = ["gpu", "compute", "mali", "metal", "scientific"]
+categories = ["hardware-support", "science", "graphics"]
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "warn"

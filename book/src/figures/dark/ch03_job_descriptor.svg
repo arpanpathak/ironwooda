@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 526" width="800" height="526">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #F8FAFC; }
+    .paper { fill: #12161F; }
+    .frame { fill: #12161F; stroke: #3E4C66; stroke-width: 1.2; }
+    .card { fill: #1E2636; stroke: #4E6080; stroke-width: 1; }
+    .hair { stroke: #3E4C66; stroke-width: 1.2; fill: none; }
+    .muted { fill: #D8E0EE; }
+    .ink { fill: #F8FAFC; }
+    .title { font-size: 17.5px; font-weight: 650; }
+    .head { font-size: 15.5px; font-weight: 650; }
+    .name { font-size: 15px; font-weight: 650; }
+    .body { font-size: 13.5px; }
+    .sub { font-size: 13px; }
+    .mono { font-size: 12.5px; font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace; }
+    .monob { font-size: 12.5px; font-weight: 650; font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace; }
+    .small { font-size: 12px; }
+    .note { font-size: 13.5px; }
+    .noteb { font-size: 13.5px; font-weight: 650; }
+    .sub, .small, .note { fill: #D8E0EE; }
+    .c-blue { fill: #182B49; stroke: #93C5FD; stroke-opacity: 0.48; stroke-width: 1.2; }
+    .m-blue { fill: #1E3A63; stroke: #93C5FD; stroke-opacity: 0.78; stroke-width: 1.2; }
+    .a-blue { fill: #93C5FD; }
+    .t-blue { fill: #93C5FD; }
+    .w-blue { stroke: #93C5FD; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-blue { stroke: #93C5FD; fill: none; stroke-width: 1.5; }
+    .h-blue { stroke: #93C5FD; stroke-width: 1.4; }
+    .c-green { fill: #133328; stroke: #86EFAC; stroke-opacity: 0.48; stroke-width: 1.2; }
+    .m-green { fill: #184D3B; stroke: #86EFAC; stroke-opacity: 0.78; stroke-width: 1.2; }
+    .a-green { fill: #86EFAC; }
+    .t-green { fill: #86EFAC; }
+    .w-green { stroke: #86EFAC; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-green { stroke: #86EFAC; fill: none; stroke-width: 1.5; }
+    .h-green { stroke: #86EFAC; stroke-width: 1.4; }
+    .c-amber { fill: #34250F; stroke: #FDE078; stroke-opacity: 0.48; stroke-width: 1.2; }
+    .m-amber { fill: #4F3814; stroke: #FDE078; stroke-opacity: 0.78; stroke-width: 1.2; }
+    .a-amber { fill: #FDE078; }
+    .t-amber { fill: #FDE078; }
+    .w-amber { stroke: #FDE078; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-amber { stroke: #FDE078; fill: none; stroke-width: 1.5; }
+    .h-amber { stroke: #FDE078; stroke-width: 1.4; }
+    .c-red { fill: #3A1B23; stroke: #FDA4AF; stroke-opacity: 0.48; stroke-width: 1.2; }
+    .m-red { fill: #582430; stroke: #FDA4AF; stroke-opacity: 0.78; stroke-width: 1.2; }
+    .a-red { fill: #FDA4AF; }
+    .t-red { fill: #FDA4AF; }
+    .w-red { stroke: #FDA4AF; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-red { stroke: #FDA4AF; fill: none; stroke-width: 1.5; }
+    .h-red { stroke: #FDA4AF; stroke-width: 1.4; }
+    .c-purple { fill: #261E47; stroke: #DDD6FE; stroke-opacity: 0.48; stroke-width: 1.2; }
+    .m-purple { fill: #382B6B; stroke: #DDD6FE; stroke-opacity: 0.78; stroke-width: 1.2; }
+    .a-purple { fill: #DDD6FE; }
+    .t-purple { fill: #DDD6FE; }
+    .w-purple { stroke: #DDD6FE; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-purple { stroke: #DDD6FE; fill: none; stroke-width: 1.5; }
+    .h-purple { stroke: #DDD6FE; stroke-width: 1.4; }
+    .c-teal { fill: #113136; stroke: #5EEAD4; stroke-opacity: 0.48; stroke-width: 1.2; }
+    .m-teal { fill: #164A52; stroke: #5EEAD4; stroke-opacity: 0.78; stroke-width: 1.2; }
+    .a-teal { fill: #5EEAD4; }
+    .t-teal { fill: #5EEAD4; }
+    .w-teal { stroke: #5EEAD4; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-teal { stroke: #5EEAD4; fill: none; stroke-width: 1.5; }
+    .h-teal { stroke: #5EEAD4; stroke-width: 1.4; }
+    .c-gray { fill: #1E2534; stroke: #D8E0EE; stroke-opacity: 0.48; stroke-width: 1.2; }
+    .m-gray { fill: #2C364A; stroke: #D8E0EE; stroke-opacity: 0.78; stroke-width: 1.2; }
+    .a-gray { fill: #D8E0EE; }
+    .t-gray { fill: #D8E0EE; }
+    .w-gray { stroke: #D8E0EE; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-gray { stroke: #D8E0EE; fill: none; stroke-width: 1.5; }
+    .h-gray { stroke: #D8E0EE; stroke-width: 1.4; }
+    .c-wire { fill: #1E2534; }
+    .m-wire { fill: #2C364A; }
+    .a-wire { fill: #CBD5E1; }
+    .t-wire { fill: #CBD5E1; }
+    .w-wire { stroke: #CBD5E1; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-wire { stroke: #CBD5E1; fill: none; stroke-width: 1.5; }
+    .h-wire { stroke: #CBD5E1; stroke-width: 1.4; }
+  </style>
+  <defs>
+    <filter id="lift" x="-10%" y="-15%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#000000" flood-opacity="0.35"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+<rect x="0.5" y="0.5" width="799" height="525" rx="16" class="frame"/>
+<text x="28" y="44" class="title"><tspan class="t-blue">Figure 3-2.</tspan> Bit-exact memory layout of Bifrost v7</text>
+<text x="28" y="68" class="title">MaliJobHeader (32 B) and MaliWriteValueJob (64 B).</text>
+<g transform="translate(0 98)">
+<g transform="translate(28.0 7.0) scale(0.792)" class="a-purple"><path d="M19 8H5c-1.1 0-2-.9-2-2s.9-2 2-2h14c1.1 0 2 .9 2 2s-.9 2-2 2zm0 2H5c-1.1 0-2 .9-2 2s.9 2 2 2h14c1.1 0 2-.9 2-2s-.9-2-2-2zm0 6H5c-1.1 0-2 .9-2 2s.9 2 2 2h14c1.1 0 2-.9 2-2s-.9-2-2-2z"/></g>
+<text x="54.0" y="22.0" class="head">MaliJobHeader (bytes 0x00 to 0x1F)</text>
+<rect x="28.0" y="36.0" width="180.0" height="56.0" rx="8" class="m-red"/>
+<text x="118.0" y="61.0" class="name" text-anchor="middle" data-fit="33.0,203.0">0x00: exception_status</text>
+<text x="118.0" y="78.0" class="small" text-anchor="middle" data-fit="33.0,203.0">u32 (HW writes 0x1)</text>
+<rect x="216.0" y="36.0" width="180.0" height="56.0" rx="8" class="m-amber"/>
+<text x="306.0" y="61.0" class="name" text-anchor="middle" data-fit="221.0,391.0">0x04: first_incomplete</text>
+<text x="306.0" y="78.0" class="small" text-anchor="middle" data-fit="221.0,391.0">u32 (fault task id)</text>
+<rect x="404.0" y="36.0" width="368.0" height="56.0" rx="8" class="m-purple"/>
+<text x="588.0" y="61.0" class="name" text-anchor="middle" data-fit="409.0,767.0">0x08: fault_pointer</text>
+<text x="588.0" y="78.0" class="small" text-anchor="middle" data-fit="409.0,767.0">u64 (64-bit faulting GPU VA on MMU fault)</text>
+<rect x="28.0" y="102.0" width="236.0" height="56.0" rx="8" class="m-blue"/>
+<text x="146.0" y="127.0" class="name" text-anchor="middle" data-fit="33.0,259.0">0x10: flags_and_index</text>
+<text x="146.0" y="144.0" class="small" text-anchor="middle" data-fit="33.0,259.0">b0:64b | b1..7:type | b16..31:idx</text>
+<rect x="272.0" y="102.0" width="180.0" height="56.0" rx="8" class="m-gray"/>
+<text x="362.0" y="127.0" class="name" text-anchor="middle" data-fit="277.0,447.0">0x14: dependencies</text>
+<text x="362.0" y="144.0" class="small" text-anchor="middle" data-fit="277.0,447.0">u32 (prior job id)</text>
+<rect x="460.0" y="102.0" width="312.0" height="56.0" rx="8" class="m-teal"/>
+<text x="616.0" y="127.0" class="name" text-anchor="middle" data-fit="465.0,767.0">0x18: next_job</text>
+<text x="616.0" y="144.0" class="small" text-anchor="middle" data-fit="465.0,767.0">u64 (next job GPU VA, 0=end)</text>
+<g transform="translate(28.0 171.0) scale(0.792)" class="a-teal"><path d="M14 11c0 .55-.45 1-1 1H4c-.55 0-1-.45-1-1s.45-1 1-1h9c.55 0 1 .45 1 1zM3 7c0 .55.45 1 1 1h9c.55 0 1-.45 1-1s-.45-1-1-1H4c-.55 0-1 .45-1 1zm7 8c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1s.45 1 1 1h5c.55 0 1-.45 1-1zm8.01-2.13.71-.71a.996.996 0 0 1 1.41 0l.71.71c.39.39.39 1.02 0 1.41l-.71.71-2.12-2.12zm-.71.71-5.16 5.16c-.09.09-.14.21-.14.35v1.41c0 .28.22.5.5.5h1.41c.13 0 .26-.05.35-.15l5.16-5.16-2.12-2.11z"/></g>
+<text x="54.0" y="186.0" class="head">MaliWriteValueJob Payload (bytes 0x20 to 0x3F)</text>
+<rect x="28.0" y="200.0" width="260.0" height="58.0" rx="8" class="m-green"/>
+<text x="158.0" y="225.9" class="name" text-anchor="middle" data-fit="33.0,283.0">0x20: address</text>
+<text x="158.0" y="243.0" class="small" text-anchor="middle" data-fit="33.0,283.0">u64 (destination BO gpu_va)</text>
+<rect x="296.0" y="200.0" width="168.0" height="58.0" rx="8" class="m-amber"/>
+<text x="380.0" y="225.9" class="name" text-anchor="middle" data-fit="301.0,459.0">0x28: write_type</text>
+<text x="380.0" y="243.0" class="small" text-anchor="middle" data-fit="301.0,459.0">2=TS, 3=ZERO</text>
+<rect x="472.0" y="200.0" width="146.0" height="58.0" rx="8" class="m-blue"/>
+<text x="545.0" y="225.9" class="name" text-anchor="middle" data-fit="477.0,613.0">0x30: immediate</text>
+<text x="545.0" y="243.0" class="small" text-anchor="middle" data-fit="477.0,613.0">u64 payload</text>
+<rect x="626.0" y="200.0" width="146.0" height="58.0" rx="8" class="c-gray"/>
+<clipPath id="clip-32"><rect x="626.0" y="200.0" width="146.0" height="58.0" rx="8"/></clipPath><g clip-path="url(#clip-32)"><line x1="568.0" y1="258.0" x2="626.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="577.0" y1="258.0" x2="635.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="586.0" y1="258.0" x2="644.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="595.0" y1="258.0" x2="653.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="604.0" y1="258.0" x2="662.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="613.0" y1="258.0" x2="671.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="622.0" y1="258.0" x2="680.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="631.0" y1="258.0" x2="689.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="640.0" y1="258.0" x2="698.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="649.0" y1="258.0" x2="707.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="658.0" y1="258.0" x2="716.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="667.0" y1="258.0" x2="725.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="676.0" y1="258.0" x2="734.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="685.0" y1="258.0" x2="743.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="694.0" y1="258.0" x2="752.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="703.0" y1="258.0" x2="761.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="712.0" y1="258.0" x2="770.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="721.0" y1="258.0" x2="779.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="730.0" y1="258.0" x2="788.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="739.0" y1="258.0" x2="797.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="748.0" y1="258.0" x2="806.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="757.0" y1="258.0" x2="815.0" y2="200.0" class="h-gray" opacity="0.45"/><line x1="766.0" y1="258.0" x2="824.0" y2="200.0" class="h-gray" opacity="0.45"/></g>
+<text x="699.0" y="234.0" class="mono" text-anchor="middle">0x38: pad2 (8 B)</text>
+</g>
+<rect x="28" y="406" width="744" height="96" rx="12" class="c-gray"/>
+<g transform="translate(42 418) scale(0.833)" class="a-gray"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 15c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1s1 .45 1 1v4c0 .55-.45 1-1 1zm1-8h-2V7h2v2z"/></g>
+<text x="74" y="432.5" class="note" data-fit="74,760">Marked #[repr(C)] in src/drm/descriptors.rs to guarantee exact</text>
+<text x="74" y="452.5" class="note" data-fit="74,760">byte offsets matching Mesa src/panfrost/genxml/v7.xml.</text>
+<text x="74" y="480.5" class="note" data-fit="74,760">Both descriptors are written with write_volatile and verified with read_volatile after WAIT_BO returns.</text>
+</svg>

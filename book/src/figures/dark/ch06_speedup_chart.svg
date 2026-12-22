@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 680" width="800" height="680">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #F8FAFC; }
+    .paper { fill: #12161F; }
+    .frame { fill: #12161F; stroke: #3E4C66; stroke-width: 1.2; }
+    .card { fill: #1E2636; stroke: #4E6080; stroke-width: 1; }
+    .hair { stroke: #3E4C66; stroke-width: 1.2; fill: none; }
+    .muted { fill: #D8E0EE; }
+    .ink { fill: #F8FAFC; }
+    .title { font-size: 17.5px; font-weight: 650; }
+    .head { font-size: 15.5px; font-weight: 650; }
+    .name { font-size: 15px; font-weight: 650; }
+    .body { font-size: 13.5px; }
+    .sub { font-size: 13px; }
+    .mono { font-size: 12.5px; font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace; }
+    .monob { font-size: 12.5px; font-weight: 650; font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace; }
+    .small { font-size: 12px; }
+    .note { font-size: 13.5px; }
+    .noteb { font-size: 13.5px; font-weight: 650; }
+    .sub, .small, .note { fill: #D8E0EE; }
+    .c-blue { fill: #182B49; stroke: #93C5FD; stroke-opacity: 0.48; stroke-width: 1.2; }
+    .m-blue { fill: #1E3A63; stroke: #93C5FD; stroke-opacity: 0.78; stroke-width: 1.2; }
+    .a-blue { fill: #93C5FD; }
+    .t-blue { fill: #93C5FD; }
+    .w-blue { stroke: #93C5FD; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-blue { stroke: #93C5FD; fill: none; stroke-width: 1.5; }
+    .h-blue { stroke: #93C5FD; stroke-width: 1.4; }
+    .c-green { fill: #133328; stroke: #86EFAC; stroke-opacity: 0.48; stroke-width: 1.2; }
+    .m-green { fill: #184D3B; stroke: #86EFAC; stroke-opacity: 0.78; stroke-width: 1.2; }
+    .a-green { fill: #86EFAC; }
+    .t-green { fill: #86EFAC; }
+    .w-green { stroke: #86EFAC; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-green { stroke: #86EFAC; fill: none; stroke-width: 1.5; }
+    .h-green { stroke: #86EFAC; stroke-width: 1.4; }
+    .c-amber { fill: #34250F; stroke: #FDE078; stroke-opacity: 0.48; stroke-width: 1.2; }
+    .m-amber { fill: #4F3814; stroke: #FDE078; stroke-opacity: 0.78; stroke-width: 1.2; }
+    .a-amber { fill: #FDE078; }
+    .t-amber { fill: #FDE078; }
+    .w-amber { stroke: #FDE078; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-amber { stroke: #FDE078; fill: none; stroke-width: 1.5; }
+    .h-amber { stroke: #FDE078; stroke-width: 1.4; }
+    .c-red { fill: #3A1B23; stroke: #FDA4AF; stroke-opacity: 0.48; stroke-width: 1.2; }
+    .m-red { fill: #582430; stroke: #FDA4AF; stroke-opacity: 0.78; stroke-width: 1.2; }
+    .a-red { fill: #FDA4AF; }
+    .t-red { fill: #FDA4AF; }
+    .w-red { stroke: #FDA4AF; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-red { stroke: #FDA4AF; fill: none; stroke-width: 1.5; }
+    .h-red { stroke: #FDA4AF; stroke-width: 1.4; }
+    .c-purple { fill: #261E47; stroke: #DDD6FE; stroke-opacity: 0.48; stroke-width: 1.2; }
+    .m-purple { fill: #382B6B; stroke: #DDD6FE; stroke-opacity: 0.78; stroke-width: 1.2; }
+    .a-purple { fill: #DDD6FE; }
+    .t-purple { fill: #DDD6FE; }
+    .w-purple { stroke: #DDD6FE; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-purple { stroke: #DDD6FE; fill: none; stroke-width: 1.5; }
+    .h-purple { stroke: #DDD6FE; stroke-width: 1.4; }
+    .c-teal { fill: #113136; stroke: #5EEAD4; stroke-opacity: 0.48; stroke-width: 1.2; }
+    .m-teal { fill: #164A52; stroke: #5EEAD4; stroke-opacity: 0.78; stroke-width: 1.2; }
+    .a-teal { fill: #5EEAD4; }
+    .t-teal { fill: #5EEAD4; }
+    .w-teal { stroke: #5EEAD4; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-teal { stroke: #5EEAD4; fill: none; stroke-width: 1.5; }
+    .h-teal { stroke: #5EEAD4; stroke-width: 1.4; }
+    .c-gray { fill: #1E2534; stroke: #D8E0EE; stroke-opacity: 0.48; stroke-width: 1.2; }
+    .m-gray { fill: #2C364A; stroke: #D8E0EE; stroke-opacity: 0.78; stroke-width: 1.2; }
+    .a-gray { fill: #D8E0EE; }
+    .t-gray { fill: #D8E0EE; }
+    .w-gray { stroke: #D8E0EE; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-gray { stroke: #D8E0EE; fill: none; stroke-width: 1.5; }
+    .h-gray { stroke: #D8E0EE; stroke-width: 1.4; }
+    .c-wire { fill: #1E2534; }
+    .m-wire { fill: #2C364A; }
+    .a-wire { fill: #CBD5E1; }
+    .t-wire { fill: #CBD5E1; }
+    .w-wire { stroke: #CBD5E1; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-wire { stroke: #CBD5E1; fill: none; stroke-width: 1.5; }
+    .h-wire { stroke: #CBD5E1; stroke-width: 1.4; }
+  </style>
+  <defs>
+    <filter id="lift" x="-10%" y="-15%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#000000" flood-opacity="0.35"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+<rect x="0.5" y="0.5" width="799" height="679" rx="16" class="frame"/>
+<text x="28" y="44" class="title"><tspan class="t-blue">Figure 6-1.</tspan> Measured 1024x1024 GEMM Throughput</text>
+<text x="28" y="68" class="title">with Silicon ALU Width and Live Telemetry.</text>
+<g transform="translate(0 98)">
+<rect x="28.0" y="8.0" width="744.0" height="196.0" rx="14" class="c-gray"/>
+<g transform="translate(44.0 19.0) scale(0.792)" class="a-amber"><path d="M22 8c0-.55-.45-1-1-1h-1V5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-2h1c.55 0 1-.45 1-1s-.45-1-1-1h-1v-2h1c.55 0 1-.45 1-1s-.45-1-1-1h-1V9h1c.55 0 1-.45 1-1zm-5 11H5c-.55 0-1-.45-1-1V6c0-.55.45-1 1-1h12c.55 0 1 .45 1 1v12c0 .55-.45 1-1 1zM6.5 13h4c.28 0 .5.22.5.5v3c0 .28-.22.5-.5.5h-4c-.28 0-.5-.22-.5-.5v-3c0-.28.22-.5.5-.5zm6-6h3c.28 0 .5.22.5.5v2c0 .28-.22.5-.5.5h-3c-.28 0-.5-.22-.5-.5v-2c0-.28.22-.5.5-.5zm-6 0h4c.28 0 .5.22.5.5v4c0 .28-.22.5-.5.5h-4c-.28 0-.5-.22-.5-.5v-4c0-.28.22-.5.5-.5zm6 4h3c.28 0 .5.22.5.5v5c0 .28-.22.5-.5.5h-3c-.28 0-.5-.22-.5-.5v-5c0-.28.22-.5.5-.5z"/></g>
+<text x="70.0" y="34.0" class="head">Orange Pi 3B: ARM Mali-G52 2EE (16 FP32 / 32 FP16 ALUs, 0.85-&gt;1.00 V, 54.4 C)</text>
+<text x="210.0" y="65.0" class="small" text-anchor="end">CPU 1-core (ikj)</text>
+<rect x="220.0" y="50.0" width="26.1" height="22.0" rx="6" class="m-gray"/>
+<text x="254.1" y="65.0" class="monob t-gray">1.07 GF/s (1.00x, 2016 ms)</text>
+<text x="210.0" y="94.0" class="small" text-anchor="end">CPU 4-core (all A55)</text>
+<rect x="220.0" y="79.0" width="95.8" height="22.0" rx="6" class="m-blue"/>
+<text x="323.8" y="94.0" class="monob t-blue">3.93 GF/s (3.67x, 546 ms)</text>
+<text x="210.0" y="123.0" class="small" text-anchor="end">GPU 8x8 Shared-Tiled</text>
+<rect x="220.0" y="108.0" width="60.9" height="22.0" rx="6" class="m-amber"/>
+<text x="288.9" y="123.0" class="monob t-amber">2.50 GF/s (2.34x, 860 ms)</text>
+<text x="210.0" y="152.0" class="small" text-anchor="end">GPU 32x32 Reg-Tiled f32</text>
+<rect x="220.0" y="137.0" width="205.2" height="22.0" rx="6" class="m-purple"/>
+<text x="433.2" y="152.0" class="monob t-purple">8.42 GF/s (7.87x, 255 ms)</text>
+<text x="210.0" y="181.0" class="small" text-anchor="end">GPU 32x32 Reg-Tiled f16x2</text>
+<rect x="220.0" y="166.0" width="282.0" height="22.0" rx="6" class="m-teal"/>
+<text x="510.0" y="181.0" class="monob t-teal">11.57 GF/s (10.81x, 186 ms)</text>
+<rect x="28.0" y="218.0" width="744.0" height="196.0" rx="14" class="c-gray"/>
+<g transform="translate(44.0 229.0) scale(0.792)" class="a-teal"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H1c-.55 0-1 .45-1 1s.45 1 1 1h22c.55 0 1-.45 1-1s-.45-1-1-1h-3zM5 6h14c.55 0 1 .45 1 1v8c0 .55-.45 1-1 1H5c-.55 0-1-.45-1-1V7c0-.55.45-1 1-1z"/></g>
+<text x="70.0" y="244.0" class="head">MacBookPro16,2: Intel Iris Plus G7 (512 / 1024 ALUs, 26.12 W system PD load)</text>
+<text x="210.0" y="275.0" class="small" text-anchor="end">CPU 1-core (ikj)</text>
+<rect x="220.0" y="260.0" width="14.0" height="22.0" rx="6" class="m-gray"/>
+<text x="242.0" y="275.0" class="monob t-gray">4.66 GF/s (1.00x, 460 ms)</text>
+<text x="210.0" y="304.0" class="small" text-anchor="end">CPU 8-core (all cores)</text>
+<rect x="220.0" y="289.0" width="14.0" height="22.0" rx="6" class="m-blue"/>
+<text x="242.0" y="304.0" class="monob t-blue">10.73 GF/s (2.30x, 200 ms)</text>
+<text x="210.0" y="333.0" class="small" text-anchor="end">GPU 8x8 Shared-Tiled</text>
+<rect x="220.0" y="318.0" width="21.9" height="22.0" rx="6" class="m-amber"/>
+<text x="249.9" y="333.0" class="monob t-amber">46.03 GF/s (9.87x, 46.7 ms)</text>
+<text x="210.0" y="362.0" class="small" text-anchor="end">GPU 32x32 Reg-Tiled f32</text>
+<rect x="220.0" y="347.0" width="84.1" height="22.0" rx="6" class="m-purple"/>
+<text x="312.1" y="362.0" class="monob t-purple">176.37 GF/s (37.81x, 12.2 ms)</text>
+<text x="210.0" y="391.0" class="small" text-anchor="end">GPU 32x32 Reg-Tiled half4</text>
+<rect x="220.0" y="376.0" width="282.0" height="22.0" rx="6" class="m-teal"/>
+<text x="510.0" y="391.0" class="monob t-teal">591.44 GF/s (126.79x, 3.6 ms)</text>
+</g>
+<rect x="28" y="540" width="744" height="116" rx="12" class="c-gray"/>
+<g transform="translate(42 552) scale(0.833)" class="a-gray"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 15c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1s1 .45 1 1v4c0 .55-.45 1-1 1zm1-8h-2V7h2v2z"/></g>
+<text x="74" y="566.5" class="note" data-fit="74,760">Hardware scale difference: Intel Iris Plus G7 integrates 32x as many ALUs</text>
+<text x="74" y="586.5" class="note" data-fit="74,760">(512 FP32 / 1024 FP16) as the single-core Mali-G52 2EE (16 / 32).</text>
+<text x="74" y="614.5" class="note" data-fit="74,760">All measurements include full hardware synchronization and pass</text>
+<text x="74" y="634.5" class="note" data-fit="74,760">element-by-element verification (max_err = 0.00e0) against CPU.</text>
+</svg>

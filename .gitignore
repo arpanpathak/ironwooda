@@ -1,0 +1,6 @@
+/target/
+/book/book/
+/book/tools/__pycache__/
+Cargo.lock
+**/*.rs.bk
+.DS_Store

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" role="img" aria-label="Chapter 6 plate: Cross-hardware measured GPU speedup bars">
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    .mono { font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace; }
+  </style>
+  <rect x="0.5" y="0.5" width="959" height="359" rx="14" fill="#F7F9FC" stroke="#D0DAE6" stroke-width="1"/>
+  <line x1="40" y1="1" x2="40" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="80" y1="1" x2="80" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="120" y1="1" x2="120" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="160" y1="1" x2="160" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="200" y1="1" x2="200" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="240" y1="1" x2="240" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="280" y1="1" x2="280" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="320" y1="1" x2="320" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="360" y1="1" x2="360" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="400" y1="1" x2="400" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="440" y1="1" x2="440" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="480" y1="1" x2="480" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="520" y1="1" x2="520" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="560" y1="1" x2="560" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="600" y1="1" x2="600" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="640" y1="1" x2="640" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="680" y1="1" x2="680" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="720" y1="1" x2="720" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="760" y1="1" x2="760" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="800" y1="1" x2="800" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="840" y1="1" x2="840" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="880" y1="1" x2="880" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="920" y1="1" x2="920" y2="359" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="1" y1="40" x2="959" y2="40" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="1" y1="80" x2="959" y2="80" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="1" y1="120" x2="959" y2="120" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="1" y1="160" x2="959" y2="160" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="1" y1="200" x2="959" y2="200" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="1" y1="240" x2="959" y2="240" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="1" y1="280" x2="959" y2="280" stroke="#E3EAF4" stroke-width="0.75"/>
+  <line x1="1" y1="320" x2="959" y2="320" stroke="#E3EAF4" stroke-width="0.75"/>
+  <rect x="44" y="40" width="44" height="4" rx="2" fill="#15803D"/>
+  <text x="44" y="88" class="mono" font-size="38" font-weight="700" fill="#15803D" letter-spacing="-0.03em">06</text>
+  <text x="44" y="130" class="sans" font-size="24" font-weight="750" fill="#161B26" letter-spacing="-0.015em">Benchmarks</text>
+  <text x="44" y="158" class="mono" font-size="11" font-weight="600" fill="#526075" letter-spacing="0.06em">MALI-G52 2EE · METAL 3</text>
+  <text x="44" y="176" class="mono" font-size="11" font-weight="600" fill="#526075" letter-spacing="0.06em">VERIFIED 0.00e0 ERROR</text>
+  <line x1="44" y1="296" x2="316" y2="296" stroke="#D0DAE6" stroke-width="1"/>
+  <text x="44" y="320" class="mono" font-size="10.5" fill="#526075">Up to 10.40x (Mali-G52) and 126.79x (Metal 3)</text>
+  
+  <text x="372" y="64" class="mono" font-size="10" font-weight="700" fill="#526075">MEASURED 1024x1024 GEMM · ORANGE PI 3B (MALI-G52 2EE)</text>
+  <text x="372" y="106" class="mono" font-size="11" font-weight="700" fill="#161B26">CPU 1c</text><rect x="452" y="88" width="42.2" height="28" rx="6" fill="#D0DAE6" stroke="#526075" stroke-width="1.6"/><text x="502.2" y="106" class="mono" font-size="10.5" font-weight="700" fill="#526075">1.10 GF/s</text><text x="372" y="152" class="mono" font-size="11" font-weight="700" fill="#161B26">CPU 4c</text><rect x="452" y="134" width="147.8" height="28" rx="6" fill="#DCE9FD" stroke="#1A5FC4" stroke-width="1.6"/><text x="607.8" y="152" class="mono" font-size="10.5" font-weight="700" fill="#1A5FC4">3.86 GF/s</text><text x="372" y="198" class="mono" font-size="11" font-weight="700" fill="#161B26">8x8 Tile</text><rect x="452" y="180" width="96.8" height="28" rx="6" fill="#FDF0D1" stroke="#B45309" stroke-width="1.6"/><text x="556.8" y="198" class="mono" font-size="10.5" font-weight="700" fill="#B45309">2.51 GF/s</text><text x="372" y="244" class="mono" font-size="11" font-weight="700" fill="#161B26">Reg32 f32</text><rect x="452" y="226" width="304.5" height="28" rx="6" fill="#E5E4FC" stroke="#4F46E5" stroke-width="1.6"/><text x="764.5" y="244" class="mono" font-size="10.5" font-weight="700" fill="#4F46E5">7.94 GF/s (7.22x)</text><text x="372" y="290" class="mono" font-size="11" font-weight="700" fill="#161B26">Reg32 f16</text><rect x="452" y="272" width="438.2" height="28" rx="6" fill="#D3EFEA" stroke="#0E7168" stroke-width="1.6"/><text x="898.2" y="290" class="mono" font-size="10.5" font-weight="700" fill="#0E7168">11.44 GF/s (10.40x)</text>
+  <text x="372" y="330" class="mono" font-size="10.5" font-weight="700" fill="#15803D">macOS Metal 3 (Intel Iris Plus): 591.44 GFLOP/s (126.79x vs 1c, 55.12x vs 8c)</text>
+
+</svg>

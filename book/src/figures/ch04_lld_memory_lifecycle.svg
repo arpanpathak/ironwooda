@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 610" width="800" height="610">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #1B1F27; }
+    .paper { fill: #FFFFFF; }
+    .frame { fill: #FFFFFF; stroke: #DCE0E7; stroke-width: 1.2; }
+    .card { fill: #FFFFFF; }
+    .hair { stroke: #DCE0E7; stroke-width: 1.2; fill: none; }
+    .muted { fill: #566070; }
+    .ink { fill: #1B1F27; }
+    .title { font-size: 17.5px; font-weight: 650; }
+    .head { font-size: 15.5px; font-weight: 650; }
+    .name { font-size: 15px; font-weight: 650; }
+    .body { font-size: 13.5px; }
+    .sub { font-size: 13px; }
+    .mono { font-size: 12.5px; font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace; }
+    .monob { font-size: 12.5px; font-weight: 650; font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace; }
+    .small { font-size: 12px; }
+    .note { font-size: 13.5px; }
+    .noteb { font-size: 13.5px; font-weight: 650; }
+    .sub, .small, .note { fill: #566070; }
+    .c-blue { fill: #E6EFFD; }
+    .m-blue { fill: #C7DBFA; }
+    .a-blue { fill: #1A5FC4; }
+    .t-blue { fill: #1A5FC4; }
+    .w-blue { stroke: #1A5FC4; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-blue { stroke: #1A5FC4; fill: none; stroke-width: 1.5; }
+    .h-blue { stroke: #1A5FC4; stroke-width: 1.4; }
+    .c-green { fill: #E2F4E7; }
+    .m-green { fill: #BEE5C9; }
+    .a-green { fill: #1B7A3A; }
+    .t-green { fill: #1B7A3A; }
+    .w-green { stroke: #1B7A3A; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-green { stroke: #1B7A3A; fill: none; stroke-width: 1.5; }
+    .h-green { stroke: #1B7A3A; stroke-width: 1.4; }
+    .c-amber { fill: #FFF1D9; }
+    .m-amber { fill: #FFDDA1; }
+    .a-amber { fill: #9A5600; }
+    .t-amber { fill: #9A5600; }
+    .w-amber { stroke: #9A5600; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-amber { stroke: #9A5600; fill: none; stroke-width: 1.5; }
+    .h-amber { stroke: #9A5600; stroke-width: 1.4; }
+    .c-red { fill: #FDE8E4; }
+    .m-red { fill: #F8C8BF; }
+    .a-red { fill: #BF3620; }
+    .t-red { fill: #BF3620; }
+    .w-red { stroke: #BF3620; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-red { stroke: #BF3620; fill: none; stroke-width: 1.5; }
+    .h-red { stroke: #BF3620; stroke-width: 1.4; }
+    .c-purple { fill: #EFE9FC; }
+    .m-purple { fill: #D9CDF8; }
+    .a-purple { fill: #6240C4; }
+    .t-purple { fill: #6240C4; }
+    .w-purple { stroke: #6240C4; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-purple { stroke: #6240C4; fill: none; stroke-width: 1.5; }
+    .h-purple { stroke: #6240C4; stroke-width: 1.4; }
+    .c-teal { fill: #DDF3F1; }
+    .m-teal { fill: #B3E3DE; }
+    .a-teal { fill: #0E7168; }
+    .t-teal { fill: #0E7168; }
+    .w-teal { stroke: #0E7168; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-teal { stroke: #0E7168; fill: none; stroke-width: 1.5; }
+    .h-teal { stroke: #0E7168; stroke-width: 1.4; }
+    .c-gray { fill: #EEF0F4; }
+    .m-gray { fill: #D9DDE5; }
+    .a-gray { fill: #566070; }
+    .t-gray { fill: #566070; }
+    .w-gray { stroke: #566070; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-gray { stroke: #566070; fill: none; stroke-width: 1.5; }
+    .h-gray { stroke: #566070; stroke-width: 1.4; }
+    .c-wire { fill: #EEF0F4; }
+    .m-wire { fill: #D9DDE5; }
+    .a-wire { fill: #5B6676; }
+    .t-wire { fill: #5B6676; }
+    .w-wire { stroke: #5B6676; fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+    .o-wire { stroke: #5B6676; fill: none; stroke-width: 1.5; }
+    .h-wire { stroke: #5B6676; stroke-width: 1.4; }
+  </style>
+  <defs>
+    <filter id="lift" x="-10%" y="-15%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#1B2430" flood-opacity="0.14"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1B2430" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+<rect x="0.5" y="0.5" width="799" height="609" rx="16" class="frame"/>
+<text x="28" y="44" class="title"><tspan class="t-blue">Figure 4-3.</tspan> Low-level design of ownership,</text>
+<text x="28" y="68" class="title">Rc&lt;GpuInner&gt;, lazy kernel caching, and RAII Drop.</text>
+<g transform="translate(0 98)">
+<rect x="28.0" y="12.0" width="232.0" height="92.0" rx="14" class="c-blue"/>
+<rect x="40.0" y="46.0" width="24.0" height="24.0" rx="7" class="m-blue"/>
+<g transform="translate(44.6 50.6) scale(0.620)" class="a-blue"><path d="m18.04 7.99-.63-1.4-1.4-.63a.5.5 0 0 1 0-.91l1.4-.63.63-1.4a.5.5 0 0 1 .91 0l.63 1.4 1.4.63a.5.5 0 0 1 0 .91l-1.4.63-.63 1.4c-.17.39-.73.39-.91 0zm3.24 4.73-.32-.72a.5.5 0 0 0-.91 0l-.32.72-.73.32a.5.5 0 0 0 0 .91l.72.32.32.73a.5.5 0 0 0 .91 0l.32-.72.73-.32a.5.5 0 0 0 0-.91l-.72-.33zm-5.04 1.65 1.23.93c.4.3.51.86.26 1.3l-1.62 2.8c-.25.44-.79.62-1.25.42l-1.43-.6c-.2.13-.42.26-.64.37l-.19 1.54c-.06.5-.49.88-.99.88H8.38c-.5 0-.93-.38-.99-.88l-.19-1.54c-.22-.11-.43-.23-.64-.37l-1.43.6c-.46.2-1 .02-1.25-.42l-1.62-2.8c-.25-.44-.14-.99.26-1.3l1.23-.93V14c0-.12 0-.25.01-.37l-1.23-.93c-.4-.3-.51-.86-.26-1.3l1.62-2.8c.25-.44.79-.62 1.25-.42l1.43.6c.2-.13.42-.26.64-.37l.19-1.54c.05-.49.48-.87.98-.87h3.23c.5 0 .93.38.99.88l.19 1.54c.22.11.43.23.64.37l1.43-.6c.46-.2 1-.02 1.25.42l1.62 2.8c.25.44.14.99-.26 1.3l-1.23.93c.01.12.01.24.01.37s0 .24-.01.36zM13 14c0-1.66-1.34-3-3-3s-3 1.34-3 3 1.34 3 3 3 3-1.34 3-3z"/></g>
+<text x="75.0" y="47.0" class="name" data-fit="75.0,252.0">Thread-Local Context</text>
+<text x="75.0" y="64.0" class="small" data-fit="75.0,252.0">ACTIVE_GPU: OnceCell&lt;Gpu&gt;</text>
+<text x="75.0" y="80.0" class="small" data-fit="75.0,252.0">Lazy init on first use</text>
+<rect x="296.0" y="12.0" width="476.0" height="92.0" rx="14" class="c-purple"/>
+<rect x="308.0" y="45.0" width="26.0" height="26.0" rx="8" class="m-purple"/>
+<g transform="translate(312.9 49.9) scale(0.672)" class="a-purple"><path d="M14 9h-4c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1zm-1 4h-2v-2h2v2zm8-3c0-.55-.45-1-1-1h-1V7c0-1.1-.9-2-2-2h-2V4c0-.55-.45-1-1-1s-1 .45-1 1v1h-2V4c0-.55-.45-1-1-1s-1 .45-1 1v1H7c-1.1 0-2 .9-2 2v2H4c-.55 0-1 .45-1 1s.45 1 1 1h1v2H4c-.55 0-1 .45-1 1s.45 1 1 1h1v2c0 1.1.9 2 2 2h2v1c0 .55.45 1 1 1s1-.45 1-1v-1h2v1c0 .55.45 1 1 1s1-.45 1-1v-1h2c1.1 0 2-.9 2-2v-2h1c.55 0 1-.45 1-1s-.45-1-1-1h-1v-2h1c.55 0 1-.45 1-1zm-5 7H8c-.55 0-1-.45-1-1V8c0-.55.45-1 1-1h8c.55 0 1 .45 1 1v8c0 .55-.45 1-1 1z"/></g>
+<text x="345.0" y="47.0" class="name" data-fit="345.0,764.0">Rc&lt;GpuInner&gt;   (Shared Ownership, Zero Lifetimes)</text>
+<text x="345.0" y="64.0" class="small" data-fit="345.0,764.0">backend: Backend (LinuxGles | MacosMetal | Cpu)</text>
+<text x="345.0" y="80.0" class="small" data-fit="345.0,764.0">cache: RefCell&lt;BuiltinKernelCache&gt; (9 lazy RawKernel slots)</text>
+<polygon points="296.0,58.0 286.0,62.2 288.8,58.0 286.0,53.8" class="a-blue"/>
+<path d="M260.0,58.0 L289.0,58.0" class="w-blue" stroke-width="1.8"/>
+<rect x="28.0" y="140.0" width="232.0" height="96.0" rx="14" class="c-teal"/>
+<rect x="40.0" y="176.0" width="24.0" height="24.0" rx="7" class="m-teal"/>
+<g transform="translate(44.6 180.6) scale(0.620)" class="a-teal"><path d="M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-6 12h-4c-.55 0-1-.45-1-1s.45-1 1-1h4c.55 0 1 .45 1 1s-.45 1-1 1zm6-7H4V4h16v3z"/></g>
+<text x="75.0" y="168.9" class="name" data-fit="75.0,252.0">Buf&lt;T&gt; / Array</text>
+<text x="75.0" y="186.0" class="small" data-fit="75.0,252.0">device: Gpu (Rc clone)</text>
+<text x="75.0" y="202.0" class="small" data-fit="75.0,252.0">raw: RawBuffer (SSBO/MTL)</text>
+<text x="75.0" y="218.0" class="small" data-fit="75.0,252.0">Drop -&gt; drop_raw_buffer()</text>
+<rect x="284.0" y="140.0" width="232.0" height="96.0" rx="14" class="c-amber"/>
+<rect x="296.0" y="176.0" width="24.0" height="24.0" rx="7" class="m-amber"/>
+<g transform="translate(300.6 180.6) scale(0.620)" class="a-amber"><path d="M14.67 6v4.5c0 .55-.45 1-1 1h-3.33c-.55 0-1-.45-1-1V6c0-.55.45-1 1-1h3.33c.55 0 1 .45 1 1zm2 5.5H20c.55 0 1-.45 1-1V6c0-.55-.45-1-1-1h-3.33c-.55 0-1 .45-1 1v4.5c0 .55.44 1 1 1zm-2 6.5v-4.5c0-.55-.45-1-1-1h-3.33c-.55 0-1 .45-1 1V18c0 .55.45 1 1 1h3.33c.55 0 1-.45 1-1zm1-4.5V18c0 .55.45 1 1 1H20c.55 0 1-.45 1-1v-4.5c0-.55-.45-1-1-1h-3.33c-.56 0-1 .45-1 1zm-8.34-1H4c-.55 0-1 .45-1 1V18c0 .55.45 1 1 1h3.33c.55 0 1-.45 1-1v-4.5c0-.55-.44-1-1-1zm1-2V6c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v4.5c0 .55.45 1 1 1h3.33c.56 0 1-.45 1-1z"/></g>
+<text x="331.0" y="168.9" class="name" data-fit="331.0,508.0">Mat&lt;f32&gt; / Matrix</text>
+<text x="331.0" y="186.0" class="small" data-fit="331.0,508.0">buffer: Buf&lt;f32&gt;</text>
+<text x="331.0" y="202.0" class="small" data-fit="331.0,508.0">shape: (m, n) row-major</text>
+<text x="331.0" y="218.0" class="small" data-fit="331.0,508.0">Precision::F32 (4 B/elem)</text>
+<rect x="540.0" y="140.0" width="232.0" height="96.0" rx="14" class="c-green"/>
+<rect x="552.0" y="176.0" width="24.0" height="24.0" rx="7" class="m-green"/>
+<g transform="translate(556.6 180.6) scale(0.620)" class="a-green"><path d="M3 18c0 .55.45 1 1 1h5v-2H4c-.55 0-1 .45-1 1zM3 6c0 .55.45 1 1 1h9V5H4c-.55 0-1 .45-1 1zm10 14v-1h7c.55 0 1-.45 1-1s-.45-1-1-1h-7v-1c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1zM7 10v1H4c-.55 0-1 .45-1 1s.45 1 1 1h3v1c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1zm14 2c0-.55-.45-1-1-1h-9v2h9c.55 0 1-.45 1-1zm-5-3c.55 0 1-.45 1-1V7h3c.55 0 1-.45 1-1s-.45-1-1-1h-3V4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .55.45 1 1 1z"/></g>
+<text x="587.0" y="168.9" class="name" data-fit="587.0,764.0">MatrixF16 (.to_f16())</text>
+<text x="587.0" y="186.0" class="small" data-fit="587.0,764.0">packed: Buf&lt;u32&gt; (f16x2)</text>
+<text x="587.0" y="202.0" class="small" data-fit="587.0,764.0">Zero host repack in loops</text>
+<text x="587.0" y="218.0" class="small" data-fit="587.0,764.0">Precision::F16 (2 B/elem)</text>
+<path d="M534.0,104.0 L534.0,122.0" class="w-purple" stroke-width="1.8"/>
+<line x1="144.0" y1="122.0" x2="656.0" y2="122.0" class="w-gray" stroke-width="1.8"/>
+<polygon points="144.0,140.0 140.6,131.9 144.0,134.2 147.4,131.9" class="a-teal"/>
+<path d="M144.0,122.0 L144.0,134.3" class="w-teal" stroke-width="1.8"/>
+<polygon points="400.0,140.0 396.6,131.9 400.0,134.2 403.4,131.9" class="a-amber"/>
+<path d="M400.0,122.0 L400.0,134.3" class="w-amber" stroke-width="1.8"/>
+<polygon points="656.0,140.0 652.6,131.9 656.0,134.2 659.4,131.9" class="a-green"/>
+<path d="M656.0,122.0 L656.0,134.3" class="w-green" stroke-width="1.8"/>
+<rect x="28.0" y="272.0" width="744.0" height="82.0" rx="14" class="c-red"/>
+<rect x="40.0" y="299.0" width="28.0" height="28.0" rx="8" class="m-red"/>
+<g transform="translate(45.3 304.3) scale(0.723)" class="a-red"><path d="m11.3 2.26-6 2.25C4.52 4.81 4 5.55 4 6.39v4.7c0 4.83 3.13 9.37 7.43 10.75.37.12.77.12 1.14 0 4.3-1.38 7.43-5.91 7.43-10.75v-4.7a2 2 0 0 0-1.3-1.87l-6-2.25c-.45-.18-.95-.18-1.4-.01z"/></g>
+<text x="79.0" y="301.9" class="name" data-fit="79.0,764.0">Deterministic Teardown Invariant (Safe Drop Order)</text>
+<text x="79.0" y="319.0" class="small" data-fit="79.0,764.0">1. Every Buf&lt;T&gt; and Kernel holds an Rc clone of GpuInner, so the GPU context can never drop early.</text>
+<text x="79.0" y="335.0" class="small" data-fit="79.0,764.0">2. Buf::drop releases its GL SSBO or Metal buffer; GpuInner::drop frees cached kernels then destroys EGL/Metal.</text>
+<polygon points="144.0,272.0 139.8,262.0 144.0,264.8 148.2,262.0" class="a-teal"/>
+<path d="M144.0,236.0 L144.0,265.0" class="w-teal" stroke-width="1.8"/>
+<polygon points="400.0,272.0 395.8,262.0 400.0,264.8 404.2,262.0" class="a-amber"/>
+<path d="M400.0,236.0 L400.0,265.0" class="w-amber" stroke-width="1.8"/>
+<polygon points="656.0,272.0 651.8,262.0 656.0,264.8 660.2,262.0" class="a-green"/>
+<path d="M656.0,236.0 L656.0,265.0" class="w-green" stroke-width="1.8"/>
+</g>
+<rect x="28" y="490" width="744" height="96" rx="12" class="c-gray"/>
+<g transform="translate(42 502) scale(0.833)" class="a-gray"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 15c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1s1 .45 1 1v4c0 .55-.45 1-1 1zm1-8h-2V7h2v2z"/></g>
+<text x="74" y="516.5" class="note" data-fit="74,760">Cloning Rc&lt;GpuInner&gt; removes Rust lifetime parameters from Array, Matrix, MatrixF16, Buf&lt;T&gt;, and Kernel.</text>
+<text x="74" y="544.5" class="note" data-fit="74,760">Because every resource retains a strong reference to</text>
+<text x="74" y="564.5" class="note" data-fit="74,760">GpuInner, EGL/Metal context destruction always happens last.</text>
+</svg>

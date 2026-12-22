@@ -1,0 +1,24 @@
+[book]
+title = "Ironwooda: Portable GPU Compute from First Principles"
+authors = ["Arpan Pathak"]
+description = "Building Ironwooda, a portable GPU compute runtime in Rust 2024 across ARM Mali-G52 (Orange Pi 3B), Linux Mesa/DRM, macOS Metal 3, and multi-core CPUs."
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = true
+
+[output.html]
+additional-css = ["theme/custom.css"]
+additional-js = ["theme/figures.js"]
+default-theme = "coal"
+preferred-dark-theme = "coal"
+no-section-label = true
+mathjax-support = true
+
+[output.html.print]
+enable = true
+
+[output.html.fold]
+enable = false
