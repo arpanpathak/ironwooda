@@ -2,74 +2,32 @@
 
 December 2026
 
-The situation composes itself into an irony. The author has contributed
-to cuda-oxide, NVIDIA's official compiler that turns idiomatic Rust into
-PTX. The author holds an Orin NX Super and a 128-gigabyte Blackwell
-Thor, the strongest edge-AI hardware NVIDIA sells. The author's own
-runtime runs on none of it. The joke contains the entire strategy, which
-opens with two refusals.
+## 1 Facts
 
-## Two refusals
+The project author contributed to cuda-oxide, the NVIDIA compiler that translates Rust to PTX. The author owns a Jetson Orin NX Super (16 GB) and a Jetson Thor (128 GB, Blackwell). ironwooda runs on neither device.
 
-Refuse to out-compute NVIDIA. The company owns the silicon, the
-compiler, cuBLAS and cuDNN, and a generation of programmers trained by
-Kirk and Hwu's *Programming Massively Parallel Processors*. No third
-party wins that contest, and attempting it spends the one asset a small
-project cannot spare.
+## 2 Closed markets
 
-Refuse to out-ease PyTorch on NVIDIA hardware. A pitch of "easy GPU math
-for CUDA users" loses to `torch.matmul` before it begins. Easy and fast
-on NVIDIA silicon is occupied territory, doubly so now that NVIDIA ships
-official Rust. The wedge lies where neither incumbent stands.
+Competition with NVIDIA on throughput is not possible. NVIDIA owns the silicon, the compiler, cuBLAS, and cuDNN. A generation of programmers trained on Programming Massively Parallel Processors (Kirk and Hwu) uses CUDA. Competition with PyTorch on NVIDIA hardware is also not possible. A user with CUDA hardware already has torch.matmul. NVIDIA now ships official Rust (cuda-oxide).
 
-## The uncontested territory
+## 3 Open market
 
-Every edge-AI board sold is a device CUDA will never touch. Mali GPUs on
-RK3588-class boards, headless embedded Linux without X11, MacBooks,
-single-board computers at every price point: none run CUDA, and PyTorch
-barely survives on them. On such hardware a zero-dependency Rust runtime
-with automatic device discovery and a CPU fallback is not a competitor
-to NVIDIA's stack; it is the only offering of its kind. The market grows
-with every board shipped, and the territory stays uncontested because
-the incumbents have no incentive to enter it.
+CUDA does not exist on edge hardware. Mali GPUs on RK3588-class boards, headless embedded Linux, MacBooks, and single-board computers do not run CUDA. PyTorch runs poorly on them. A zero-dependency Rust runtime with automatic device discovery and a CPU fallback has no direct competitor on these devices. The market grows with each board shipped.
 
-Ironwooda's claim fits the territory: one codebase, zero build
-dependencies, verified numerics, running unchanged from a thirty-dollar
-Mali board to a Blackwell Thor. Document 04 assembles that
-demonstration.
+The claim: one codebase, zero build dependencies, verified numerics, unchanged from a Mali-G52 board to a Blackwell Thor. Document 04 states the hardware plan.
 
-## The PMPP lesson, generalized
+## 4 PMPP
 
-*Programming Massively Parallel Processors* succeeded not by documenting
-CUDA's API but by teaching the mental model: warps, tiles, the memory
-hierarchy, occupancy. The syntax was incidental; the thinking was the
-product. Ironwooda's companion book and its benchmark tables teach the
-same model in portable form. The register-tiling chapter shows identical
-thinking earning 8.2 GF/s on a G52 and 243 GF/s on an Iris. The ambition
-worth stating plainly: become the PMPP of portable parallel thought,
-where the pedagogy demonstrates that tenfold gains come from thinking,
-not from the vendor.
+Programming Massively Parallel Processors succeeded by teaching the mental model: warps, tiles, memory hierarchy, occupancy. The syntax was incidental. The companion book and the benchmark tables teach the same model in portable form. The register-tiling chapter shows the same technique at 8.2 GF/s on a G52 and 243 GF/s on an Iris. The goal is the PMPP of portable parallel thought. The pedagogy must show that tenfold gains come from technique, not from the vendor.
 
-## The trap that kills easy runtimes
+## 5 Abstraction risk
 
-Ergonomic runtimes die one specific way. Delightful demos, then a real
-workload arrives, then the abstraction silently forfeits an order of
-magnitude, and the user flees to the vendor SDK with a grievance.
-Ironwooda already carries the defenses. The `MatmulAlgo` tier enum
-declares when the fast path applies; the `kernel!` macro declares when
-the IR does not; the CPU oracle declares whether the result is right. An
-abstraction that lies about its limits is worse than a low-level API
-that tells the truth. Easy without powerful is a toy, and the gap list
-of Documents 01 and 05 marks the distance between them.
+Ergonomic runtimes fail in one way. The demo is pleasant. The real workload arrives. The abstraction hides an order of magnitude. The user moves to the vendor SDK. ironwooda has three defenses. MatmulAlgo declares when the fast path applies. kernel! declares when the IR does not apply. The CPU reference declares whether the result is correct. An abstraction that hides its limits is worse than a low-level API that states them. Easy without fast is a toy. Documents 01 and 05 state the distance.
 
-## The position, in one sentence
+## 6 Position
 
-Ironwooda will never out-compute NVIDIA; it will own the territory
-NVIDIA abandoned. Portable, dependency-free, verified parallel
-programming on every device CUDA cannot reach, with the ceiling known
-precisely, from the inside, because the author helped build NVIDIA's own
-compiler.
+ironwooda does not compete with NVIDIA on throughput. It targets the devices that CUDA does not reach. It has zero dependencies and verified numerics. The ceiling is known from the inside: the author helped build the NVIDIA compiler.
 
 ## Sources
 
-NVIDIA, *cuda-oxide*: <https://github.com/NVlabs/cuda-oxide>
+NVIDIA cuda-oxide: https://github.com/NVlabs/cuda-oxide

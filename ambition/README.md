@@ -1,23 +1,17 @@
 # Ambition
 
-Engineering memoranda for ironwooda, December 2026. Five documents record
-the analysis behind the project's next phase: a critique of the
-architecture as it stands, a decision on the kernel language, a statement
-of strategic position, a plan for the hardware laboratory, and an ordered
-roadmap of incremental capability.
+Six documents. December 2026.
 
-Numbering reflects dependency, not chronology. Document 01 supplies the
-vocabulary the others use.
+The documents are numbered by dependency. Document 01 defines the terms used in Documents 02 to 05.
 
-| Document | Question answered |
+| Document | Content |
 | --- | --- |
-| [01 · Runtime Architecture](01-runtime-architecture.md) | What does the current design get right, and what will ambition break? |
-| [02 · Kernel Language](02-kernel-language.md) | Can kernel bodies become real Rust, and which kind of "real"? |
-| [03 · Strategy](03-strategy.md) | Where lies the territory NVIDIA does not contest? |
-| [04 · Hardware Fleet](04-hardware-fleet.md) | Which boards complete the laboratory, and what changes with Blackwell Thor? |
-| [05 · Roadmap](05-roadmap.md) | In what order does capability accrete, and what does each stage deliver? |
+| [01 · Runtime architecture](01-runtime-architecture.md) | sound parts, three gaps, debts, required decisions |
+| [02 · Kernel representation](02-kernel-language.md) | the kernel! macro, Rust kernel syntax, decision |
+| [03 · Strategy](03-strategy.md) | closed markets, open market, abstraction risk, position |
+| [04 · Hardware fleet](04-hardware-fleet.md) | boards in use, NVIDIA boards, CUDA backend, purchases |
+| [05 · Roadmap](05-roadmap.md) | seven stages, one deliverable per stage |
 
-One thesis runs through all five: ironwooda will never out-compute
-NVIDIA, and it need not. The claim is narrower and stronger. One
-codebase, zero build dependencies, verified numerics, running unchanged
-from a thirty-dollar Mali board to a 128-gigabyte Blackwell Thor.
+Position: ironwooda targets the devices that CUDA does not reach. One codebase. Zero build dependencies. Verified numerics.
+
+Style: ASD-STE100 Simplified Technical English, adapted for software engineering. Reference: ISO/IEC/IEEE 26514.
