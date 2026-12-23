@@ -2,39 +2,30 @@
 
 December 2026
 
-## 1 Current mechanism
+The `kernel!` macro (`src/dsl/mod.rs`) stringifies its body, and `emit_body` (`src/dsl/codegen.rs`) pastes the resulting text into both the GLSL and the MSL output. The body a developer writes is therefore neither language but a third thing: the hand-guessed intersection of the two, a dialect that exists nowhere and is validated by nothing until a driver compiler rejects it. `for (uint idx = 0u; idx < k; idx++)` compiles only because `uint` and the `0u` suffix happen to be legal in both targets, and the intersection is narrow and entirely unspoken.
 
-The kernel! macro (src/dsl/mod.rs) stringifies its body. emit_body (src/dsl/codegen.rs) pastes the text into the GLSL and the MSL output. The body is neither language. It is the common subset of GLSL and MSL, found by hand. for (uint idx = 0u; idx &lt; k; idx++) compiles because uint and 0u exist in both languages.
+The consequences follow from the mechanism. Syntax errors surface as driver compile logs pointing at shader line numbers; rustfmt and rust-analyzer see an opaque token stream; Rust constants cannot appear, since `stringify!` emits the identifier text and `MATMUL_WORKGROUP_EDGE` becomes an undefined shader symbol; helper functions and kernel composition are impossible.
 
-The subset has no parser, no tooling, and no definition.
+## Options
 
-- Syntax errors appear as driver compile logs with shader line numbers.
-- rustfmt and rust-analyzer see an opaque token stream.
-- Rust constants cannot appear. stringify! emits the identifier text. MATMUL_WORKGROUP_EDGE becomes an undefined shader symbol.
-- Helper functions and kernel composition are impossible.
+The phrase "native Rust" carries two meanings, and the distinction decides the design.
 
-## 2 Options
+**Grammar without semantics.** A procedural macro parses the body with `syn` and lowers a restricted subset to GLSL and MSL: the developer writes `for idx in 0..k` and `let mut sum = 0.0_f32`, and the macro turns the range into a counting loop and the `let` into a shader float. The Rust parser, formatter, and editor support come free, while the semantics remain the macro's own (`a[...]` is a buffer load, `0..k` is not an `Iterator`, `f32` is a GPU lane). The price is a translator the project owns and maintains.
 
-The term native Rust has two meanings.
+**Grammar with semantics.** rust-gpu and NVIDIA's cuda-oxide compile genuine Rust through rustc into SPIR-V or PTX, delivering real tooling and real semantics at the cost of nightly toolchains, custom codegen backends, and output that assumes Vulkan or CUDA. Reaching the current GLES and Metal targets would demand spirv-cross, a C++ binary dependency that breaks the zero-dependency identity, plus a separate CPU-fallback story, because compiled kernels do not run on host threads. The project author contributed to cuda-oxide; the territory is known, and knowing it is why this project chose the small path.
 
-**Grammar without semantics.** A procedural macro parses the body with syn. It lowers a restricted subset to GLSL and MSL. The developer writes for idx in 0..k and let mut sum = 0.0_f32. The macro turns the range into a counting loop. It turns the let into a shader float. The Rust parser, formatter, and editor support are free. The semantics stay the macro's own: a[...] is a buffer load; 0..k is not an Iterator; f32 is a GPU lane. The cost is a translator owned and maintained by the project.
+**Builder combinators.** A third route avoids macros entirely by constructing kernel statement trees in ordinary Rust, as `Expr::var("x")` does today. The approach is correct and dependency-free, but string-named variables make it unusable beyond a handful of kernels.
 
-**Grammar with semantics.** rust-gpu and NVIDIA cuda-oxide compile Rust through rustc to SPIR-V or PTX. Tooling and semantics are genuine. The costs are: nightly toolchains; custom codegen backends; output that assumes Vulkan or CUDA. The GLES and Metal targets would need spirv-cross. spirv-cross is a C++ binary dependency. It violates the zero-dependency rule. Compiled kernels do not run on host threads, so the CPU fallback needs a separate path. The project author contributed to cuda-oxide. The option is known and was rejected for these costs.
+## What cannot cross
 
-**Builder combinators.** No macro. The developer builds kernel statement trees in ordinary Rust, as with Expr::var("x"). The method is correct and dependency-free. String-named variables make the interface unusable beyond a few kernels.
+No variant carries heap allocation, `Vec` and `String`, capturing closures, recursion, trait dispatch, panics, or calls into ordinary Rust libraries to the GPU. What crosses in every variant: pure functions written in the subset and lowered to GLSL or MSL functions (CubeCL-style kernel composition), arithmetic, loops, mutable lets, `if`, match-as-switch, `break`, `continue`, and `return`.
 
-## 3 What cannot cross
+## The CPU reference
 
-These constructs have no GPU translation: heap allocation; Vec and String; closures that capture; recursion; trait dispatch; panics; calls into ordinary Rust libraries.
+The CPU backend rejects `Gpu::compile` outright, so custom kernels have no host reference implementation today: `Expr::eval` serves as the reference for the elementwise tier, and the kernel tier has none. If the macro builds a statement AST, the CPU backend can interpret that AST across host threads, restoring the property that gives the project its verification credibility: the same program runs on GPU and CPU, and the two results must agree. Ergonomics argue for Rust syntax; correctness argues louder.
 
-These constructs cross: pure functions in the subset (lowered to GLSL or MSL functions, as in CubeCL); arithmetic; loops; mutable lets; if; match as switch; break; continue; return.
+## Decision
 
-## 4 The CPU reference
+Replace `stringify!` with a `syn`-parsed Rust subset that lowers to a statement AST emitted to GLSL, emitted to MSL, and interpreted on the CPU. Keep `Expr` unchanged, because for elementwise math it is already native Rust in the sense that matters. Study CubeCL for kernel composition and borrow the ideas rather than the dependency. Revisit rust-gpu or cuda-oxide only if a Vulkan or CUDA backend and a nightly toolchain ever arrive.
 
-The CPU backend rejects Gpu::compile. Custom kernels have no host reference implementation. Expr::eval is the reference for the elementwise tier. The kernel tier has none. If the macro builds a statement AST, the CPU backend can interpret that AST across host threads. The same program then runs on GPU and CPU. The two results must agree. Ergonomics support Rust syntax. Correctness supports it more.
-
-## 5 Decision
-
-Replace stringify! with a syn-parsed Rust subset. Lower the subset to a statement AST. Emit the AST to GLSL. Emit the AST to MSL. Interpret the AST on the CPU. Keep Expr unchanged. For elementwise math, Expr is already native Rust. Study CubeCL for kernel composition. Borrow the ideas. Do not borrow the dependency. Revisit rust-gpu or cuda-oxide only if a Vulkan or CUDA backend and a nightly toolchain arrive.
-
-The statement AST has a second use. Loops, shared-memory tiles, and reductions belong to the attention and layer-normalization kernels. The AST from this macro is the basis of the graph IR in Document 01, Section 2.
+The statement AST carries a second use: loops, shared-memory tiles, and reductions are where attention and layer-normalization kernels will live, and the AST built for this macro is the basis of the graph IR identified in Document 01.
