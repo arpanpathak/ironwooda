@@ -26,7 +26,7 @@ Fused GEMM variants, layer normalization, softmax, attention, rotary embeddings,
 
 ## Stage 5 · Models
 
-Weight loading (GGUF, ONNX, safetensors), tokenization, sampling, and a serving loop: the remaining eighty percent, and not GPU work at all. Deliverable: a real model answering a prompt on the fleet.
+Weight loading (GGUF, ONNX, safetensors), tokenization, sampling, and a serving loop: the remaining eighty percent of the work, none of it GPU work. Deliverable: a real model answering a prompt on the fleet.
 
 ## Parallel track · CUDA backend
 
@@ -34,7 +34,7 @@ Insert after Stage 1 so the queue serves both backends at once, using the emitte
 
 ## Rendering, after
 
-A rendering engine costs five to ten times the inference engine: the resource model (textures, samplers, render passes, vertex and fragment stages, MSAA, depth, window-system integration) does not exist in a headless compute backend, the scene stack above it is another project again, and EGL pbuffer surfaces provide the only interim consistent with the project's philosophy. Sequence rendering after inference proves the graph IR and the execution model at scale.
+A rendering engine costs five to ten times the inference engine: the resource model (textures, samplers, render passes, vertex and fragment stages, MSAA, depth, window-system integration) does not exist in a headless compute backend, the scene stack is separate work, and EGL pbuffer surfaces provide the only interim consistent with the project's philosophy. Sequence rendering after inference proves the graph IR and the execution model at scale.
 
 ## Dependency rule
 

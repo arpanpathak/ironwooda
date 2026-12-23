@@ -2,7 +2,7 @@
 
 December 2026
 
-Hardware for a portable runtime is bought by one metric: driver diversity per dollar. Each board becomes a benchmark row, and the rows are the product; a table spanning six vendor drivers, printed by one `cargo run`, argues portability more forcefully than any README.
+Hardware for a portable runtime is bought by one metric: driver diversity per dollar. Each board adds one benchmark row. A table spanning six vendor drivers, printed by one `cargo run`, demonstrates the portability claim.
 
 ## Boards in use
 
@@ -17,11 +17,11 @@ The four boards span five orders of magnitude with one codebase and zero build d
 
 ## NVIDIA boards
 
-The GLES backend should run on both boards within an afternoon, since NVIDIA's Jetson drivers ship a complete EGL/GLES 3.x stack that executes headlessly and the `dlopen` path will find it. Expected adjustments are minor: NVIDIA's GBM differs from Mesa's, so `EGL_PLATFORM_GBM_KHR` may need a device-platform or surfaceless fallback, and the render-node scan must accept nvidia-drm's node layout. On Thor, however, OpenGL ES reaches the shader cores only; the tensor cores, the reason Blackwell exists, are invisible to GLES, so a Thor row through the GLES path proves portability and nothing else while reporting a single-digit percentage of the machine.
+The GLES backend should run on both boards within an afternoon, since NVIDIA's Jetson drivers ship a complete EGL/GLES 3.x stack that executes headlessly and the `dlopen` path will find it. Expected adjustments are minor: NVIDIA's GBM differs from Mesa's, so `EGL_PLATFORM_GBM_KHR` may need a device-platform or surfaceless fallback, and the render-node scan must accept nvidia-drm's node layout. On Thor, OpenGL ES reaches the shader cores only; the tensor cores are invisible to GLES. A Thor row through the GLES path proves portability only, and reports a single-digit percentage of the machine.
 
 ## CUDA backend
 
-Thor converts the CUDA question from hypothetical to necessary, for three reasons. Architecturally, `Backend::Cuda` slots behind the existing seam, `dlopen` of libcuda.so and libnvrtc.so matches the zero-dependency FFI pattern exactly, and a CUDA C emitter sits adjacent to the GLSL and MSL emitters in `src/dsl/codegen.rs`, differing only in qualifiers (`__global__`, `threadIdx.x`, `blockIdx.x`). On competence, the author wrote NVIDIA's own Rust-to-PTX compiler, so the distance from `Expr` to CUDA source is days to weeks, not months. On purpose, the backend never contests cuBLAS: it completes the portability story (Mali, Metal, CPU, Ampere, Blackwell, one kernel, one reference) and provides the only route to Thor's tensor cores, where FP8 and FP4 quantization mark the current limit, while 128 GB of unified memory runs a 70-billion-parameter model at int4 and a 30B model at f16, exactly the capacity Document 05 requires.
+Thor makes the CUDA backend necessary. Three reasons follow. Architecturally, `Backend::Cuda` slots behind the existing seam, `dlopen` of libcuda.so and libnvrtc.so matches the zero-dependency FFI pattern exactly, and a CUDA C emitter sits adjacent to the GLSL and MSL emitters in `src/dsl/codegen.rs`, differing only in qualifiers (`__global__`, `threadIdx.x`, `blockIdx.x`). On competence, the author wrote NVIDIA's own Rust-to-PTX compiler, so the distance from `Expr` to CUDA source is days to weeks, not months. On purpose, the backend never contests cuBLAS: it completes the portability story (Mali, Metal, CPU, Ampere, Blackwell, one kernel, one reference) and provides the only route to Thor's tensor cores, where FP8 and FP4 quantization mark the current limit, while 128 GB of unified memory runs a 70-billion-parameter model at int4 and a 30B model at f16, exactly the capacity Document 05 requires.
 
 ## RAM arithmetic
 
@@ -36,7 +36,7 @@ Weights occupy roughly two gigabytes per billion parameters at f16 and half a gi
 | GMKtec EVO-X2, Ryzen AI Max+ 395, 64–128 GB unified | Mesa radeonsi, RDNA 3.5, large x86 machine | USD 1500–2000 |
 | Apple Silicon Mac Mini, optional | Metal on unified memory | USD 600+ |
 
-Buy nothing further from NVIDIA; Thor already tops that ladder. Skip the 32 GB and 64 GB ARM boards. The CIX CD8180 boards (Orange Pi 6 Plus) and the RK3688 generation remain of interest for the Valhall-G720 row and the NPU question, but Thor covers the workloads these boards would serve. Total: about USD 350 of small boards plus one AMD machine.
+No further NVIDIA purchase is needed; Thor is the most capable board in this class. Skip the 32 GB and 64 GB ARM boards. The CIX CD8180 boards (Orange Pi 6 Plus) and the RK3688 generation remain of interest for the Valhall-G720 row and the NPU question, but Thor covers the workloads these boards would serve. Total: about USD 350 of small boards plus one AMD machine.
 
 ## Demonstration
 

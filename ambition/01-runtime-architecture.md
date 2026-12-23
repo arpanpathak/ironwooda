@@ -2,15 +2,15 @@
 
 December 2026
 
-ironwooda 0.2.0 comprises roughly 8 000 lines organized into six modules: `sci` (Array, Matrix, MatrixF16), `dsl` (Expr, KernelBody, KernelSpec), `runtime` (Gpu, Buf, Kernel), `backend` (Linux GLES, Metal, CPU), `drm` (direct Panfrost submission), and `core` (launch geometry). The design is sound at its current scope and structurally unprepared for the workloads it names as goals.
+ironwooda 0.2.0 comprises roughly 8 000 lines organized into six modules: `sci` (Array, Matrix, MatrixF16), `dsl` (Expr, KernelBody, KernelSpec), `runtime` (Gpu, Buf, Kernel), `backend` (Linux GLES, Metal, CPU), `drm` (direct Panfrost submission), and `core` (launch geometry). The design is sound at its current scope and structurally unprepared for the workloads it targets.
 
 ## Sound parts
 
 **Expression IR.** `Expr` (`src/dsl/expr.rs`) is a closed algebraic sum type with three lowering targets: GLSL ES 3.1, Metal Shading Language, and direct host evaluation. The host target serves twice, as the CPU fallback and as the test reference, and every GPU result is checked against the same tree evaluated on the host; that property, which most parallel runtimes add afterward if at all, is what makes the published error bounds credible (relative L2 of 2.3e-7 for f32 and 4.7e-3 for packed f16x2, at 1024 × 1024).
 
-**Fused pipelines.** `Pipe` (`src/ops/pipe.rs`) accumulates an expression tree and issues one dispatch per chain, keeping intermediate results in GPU memory; building the graph once and lowering once is precisely the mechanism XLA and MLIR use to win their performance.
+**Fused pipelines.** `Pipe` (`src/ops/pipe.rs`) accumulates an expression tree and issues one dispatch per chain, keeping intermediate results in GPU memory. XLA and MLIR use the same mechanism: build the graph once, lower it once.
 
-**Custom kernels.** The `kernel!` macro covers what `Expr` cannot express: loops, shared memory, register tiling. It binds typed buffer and uniform parameters around a raw kernel body rather than pretending the IR extends further than it does.
+**Custom kernels.** The `kernel!` macro covers what `Expr` cannot express: loops, shared memory, register tiling. It binds typed buffer and uniform parameters around a raw kernel body.
 
 **Backends.** Both GPU backends load their driver libraries with `dlopen` at runtime (libgbm, libEGL, libGLESv2 on Linux; Metal, Foundation, and the Objective-C runtime on macOS), yielding headless execution with no X11 and no build-time dependencies. The `drm` module goes further: it submits jobs directly through the Panfrost ioctl interface and splits large dispatches into row stripes that respect the 500 ms hardware watchdog.
 
