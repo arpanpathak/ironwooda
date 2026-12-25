@@ -1,41 +1,59 @@
-# 05 · Roadmap
+# 05. Roadmap
 
-December 2026
+*December 2026*
 
-Capability accretes in dependency order: execution model, graph, operators, models. Each stage ends in a deliverable that depends only on completed work.
+Capabilities in a GPU runtime build on one another in strict dependency order: an asynchronous execution model comes before graph scheduling, a structured kernel IR comes before operator fusion, and verified core operators come before full model serving or creative applications. Each stage below ends in one concrete, measurable deliverable that depends exclusively on completed earlier work.
 
-## Stage 0 · Small debts
+## Stage 0. Retire Immediate Runtime Debts
 
-Owned strings in the IR replace `&'static str`; a kernel cache keyed on the expression hash ends the per-`Pipe` recompile; device-side reductions arrive as workgroup partial sums with atomics; device-side f16 pack/unpack kernels remove the host round-trips the benchmarks currently exclude. Deliverable: benchmark tables whose f16 rows include their full cost.
+Before expanding the API surface, remove the four known bottlenecks in `0.2.0`:
 
-## Stage 1 · Execution model
+- Replace `Expr::Var(&'static str)` with owned or copy-on-write identifiers (`Cow<'static, str>`) so expression graphs can be assembled at runtime from model files or user inputs.
+- Add a structural-hash kernel cache keyed on `KernelSpec` so repeated `Pipe::run` calls reuse compiled GPU programs rather than recompiling shaders on every invocation.
+- Implement device-side parallel reductions (workgroup tree reduction with partial sums) so `sum`, `max`, `dot`, and `softmax` stop pulling entire buffers back to the host CPU.
+- Implement device-side `f16` pack and unpack kernels so half-precision conversions happen on the GPU rather than in host loops.
 
-`Send + Sync` device handles, an asynchronous command queue, a buffer arena, and double-buffered uploads, with no allocation and no host synchronization in the hot loop. `Backend::dispatch` already carries a `sync_after` flag, so the surgery localizes there. Deliverable: pipelined matmul where the upload of batch N+1 overlaps the compute of batch N.
+**Deliverable:** Updated benchmark tables where `f16` timings include end-to-end conversion cost and `Array::softmax` runs with zero host buffer transfers.
 
-## Stage 2 · Kernel representation
+## Stage 1. Asynchronous, Thread-Safe Execution Model
 
-The `syn`-based `kernel!` macro of Document 02, with its CPU interpreter; the statement AST built here becomes the basis of Stage 3. Deliverable: custom kernels verified against the host reference, a property the elementwise tier holds alone today.
+Replace `Rc<GpuInner>` and synchronous dispatch-and-wait calls with a thread-safe (`Send + Sync`) device handle, an asynchronous command queue, a reusable buffer arena, and double-buffered host uploads. The internal `Backend::dispatch` interface already exposes a `sync_after` boolean, so the core plumbing stays localized inside `src/runtime/` and `src/backend/`.
 
-## Stage 3 · Graph IR and fusion
+**Deliverable:** A pipelined batched matrix multiplication benchmark where uploading batch `N + 1` overlaps in wall-clock time with GPU execution of batch `N`, with zero buffer allocations and zero host waits inside the inner loop.
 
-A tensor DAG over buffers with fusion passes: elementwise chains merge, matmul fuses with bias and activation, memory planning reuses buffers across the graph. `Pipe` is the prototype, and arithmetic intensity (FLOPs per byte transferred) is the metric that decides the wins. Deliverable: a fused transformer block measured against its unfused equivalent.
+## Stage 2. Structured Rust `kernel!` AST and CPU Interpreter
 
-## Stage 4 · Operators
+Replace the `stringify!`-based `kernel!` macro with the `syn`-parsed Rust subset described in Document 02. Lower the resulting statement AST to GLSL 3.10 ES and Metal Shading Language, and add a direct host interpreter in `src/backend/cpu.rs` running across `std::thread::scope`.
 
-Fused GEMM variants, layer normalization, softmax, attention, rotary embeddings, and convolution, standing on the Stage 0 reductions and the Stage 3 fusion, with each operator shipping its CPU reference and error bound. Deliverable: a correct fused attention kernel with published numerics.
+**Deliverable:** Custom thread-indexed kernels (including matrix multiplication, reductions, and 2D procedural shaders) verified automatically against the exact same AST running on the host CPU.
 
-## Stage 5 · Models
+## Stage 3. Tensor Graph IR and Operator Fusion
 
-Weight loading (GGUF, ONNX, safetensors), tokenization, sampling, and a serving loop: the remaining eighty percent of the work, none of it GPU work. Deliverable: a real model answering a prompt on the fleet.
+Build a directed acyclic graph (DAG) representation over device buffers that performs algebraic and memory-layout passes before dispatch: merging adjacent elementwise chains automatically (generalizing `Pipe`), fusing matrix multiplication epilogues (bias addition and activation functions) into one kernel, and planning buffer lifetimes so dead intermediate allocations are reused from the Stage 1 arena. Operational intensity (FLOPs per byte transferred from DRAM) governs every fusion decision.
 
-## Parallel track · CUDA backend
+**Deliverable:** A fused transformer block measured side-by-side against its unfused counterpart, showing reduced DRAM traffic and wall-clock latency on both Mali and Metal.
 
-Insert after Stage 1 so the queue serves both backends at once, using the emitter of Document 04, with FP8 and FP4 quantization as the current limit on Thor's tensor cores. Deliverable: the same fused transformer block, one source, on Mali and on Blackwell.
+## Stage 4. Verified Core Operator Library
 
-## Rendering, after
+Standing on Stage 0 reductions, Stage 2 structured kernels, and Stage 3 fusion, build the core mathematical operators required by neural networks, scientific solvers, and signal processing: generalized GEMM, RMSNorm and LayerNorm, fused softmax, rotary position embeddings (RoPE), scaled dot-product attention, 1D/2D convolution, and FFT primitives. Every operator ships with a CPU reference and published `max_err` / relative L2 bounds.
 
-A rendering engine costs five to ten times the inference engine: the resource model (textures, samplers, render passes, vertex and fragment stages, MSAA, depth, window-system integration) does not exist in a headless compute backend, the scene stack is separate work, and EGL pbuffer surfaces provide the only interim consistent with the project's philosophy. Sequence rendering after inference proves the graph IR and the execution model at scale.
+**Deliverable:** A numerically verified fused attention kernel with published throughput and error bounds across the hardware fleet.
 
-## Dependency rule
+## Stage 5. End-to-End Model Serving and Creative Compute Showcase
 
-Each stage depends only on earlier stages.
+Add the host-side ecosystem needed to run real applications on top of the compute core: model weight loaders (`GGUF`, `safetensors`), tokenization, sampling, and a clean serving loop, alongside compute-first creative examples (procedural raymarching and signed-distance-field art written to flat RGBA buffers, real-time audio synthesis and convolution reverb, and computational geometry such as BVH traversal and spatial hashing). None of those creative workloads require a rasterization engine; they all run directly on the compute runtime built in Stages 0 through 4.
+
+**Deliverable:** A real quantized language model answering prompts on the fleet, paired with runnable graphics, geometry, and audio examples executing unchanged across Mali, Metal, and CPU.
+
+## Parallel Backend Track. CUDA and Zero-Dependency Vulkan Compute
+
+Once Stage 1 establishes the asynchronous queue interface, two additional backends slot cleanly behind `Backend`:
+
+- **`Backend::Cuda` (`dlopen` of `libcuda.so` and `libnvrtc.so`):** Unlocks tensor cores and FP8/FP4 quantization on Jetson Orin and 128 GB Blackwell Thor.
+- **`Backend::Vulkan` (`dlopen` of `libvulkan.so.1`):** Unlocks native FP16 storage, subgroup warp shuffles, and integer dot products across Mali Valhall (Orange Pi 5 and 6), Qualcomm Adreno, AMD RDNA, and Intel Xe while maintaining zero Cargo dependencies.
+
+**Deliverable:** The same fused transformer block executing from one Rust source file on ARM Mali, Apple Metal, and NVIDIA Blackwell.
+
+## Traditional Raster Rendering, Explicitly Deferred
+
+A full rasterized rendering engine (textures, samplers, mipmaps, render passes, depth/stencil state, MSAA, vertex/fragment pipelines, and cross-platform window swapchains) represents five to ten times the backend surface area of a compute runtime. We intentionally defer rasterization until the compute execution model and graph IR are proven at scale. In the meantime, compute-rendered framebuffers (`Buf<u32>` RGBA output) and headless EGL pbuffers cover visual computing cleanly without compromising the core architecture.
